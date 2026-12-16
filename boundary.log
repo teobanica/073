@@ -1,0 +1,13 @@
+flip            p=2  (power of b, coefficient) [(0, 1)]
+rotation alt    p=2  (power of b, coefficient) [(0, 1)]
+rotation plain  p=2  (power of b, coefficient) []
+flip            p=4  (power of b, coefficient) [(0, 2), (1, 1)]
+rotation alt    p=4  (power of b, coefficient) [(0, 2), (1, 1)]
+rotation plain  p=4  (power of b, coefficient) []
+flip            p=6  (power of b, coefficient) [(0, 5), (1, 6), (2, 1)]
+rotation alt    p=6  (power of b, coefficient) [(0, 5), (1, 6), (2, 1)]
+rotation plain  p=6  (power of b, coefficient) []
+flip            p=8  (power of b, coefficient) [(0, 14), (1, 28), (2, 12), (3, 1)]
+rotation alt    p=8  (power of b, coefficient) [(0, 14), (1, 28), (2, 12), (3, 1)]
+rotation plain  p=8  (power of b, coefficient) []
+PASS: 69534 centered terms and 24 fourth-moment identities

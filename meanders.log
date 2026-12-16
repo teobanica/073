@@ -1,0 +1,23 @@
+trans  p=2 e=11: max E =   0, maximizers by |sigma|: 1 l^1
+trans  p=4 e=1111: max E =   0, maximizers by |sigma|: 2 l^1 + 2 l^2
+trans  p=6 e=111111: max E =   0, maximizers by |sigma|: 8 l^1 + 12 l^2 + 5 l^3
+trans  p=8 e=11111111: max E =   0, maximizers by |sigma|: 42 l^1 + 84 l^2 + 56 l^3 + 14 l^4
+ord3   p=2 e=11: max E =  -2, maximizers by |sigma|: 1 l^1 (limit 0)
+ord3   p=3 e=111: max E =   0, maximizers by |sigma|: 1 l^1
+ord3   p=4 e=1111: max E =  -2, maximizers by |sigma|: 1 l^1 + 4 l^2 (limit 0)
+ord3   p=5 e=11111: max E =  -2, maximizers by |sigma|: 1 l^1 + 5 l^2 (limit 0)
+ord3   p=6 e=111111: max E =   0, maximizers by |sigma|: 1 l^1 + 3 l^2
+ord3   p=2 e=1*: max E =   0, maximizers by |sigma|: 1 l^1
+ord3   p=4 e=1*1*: max E =   0, maximizers by |sigma|: 1 l^1 + 2 l^2
+ord3   p=6 e=1*1*1*: max E =   0, maximizers by |sigma|: 1 l^1 + 6 l^2 + 5 l^3
+ord4   p=2 e=1*: max E =   0, maximizers by |sigma|: 1 l^1
+ord4   p=4 e=1*1*: max E =   0, maximizers by |sigma|: 2 l^1 + 2 l^2
+ord4   p=6 e=1*1*1*: max E =   0, maximizers by |sigma|: 8 l^1 + 12 l^2 + 5 l^3
+ord6   p=2 e=1*: max E =   0, maximizers by |sigma|: 1 l^1
+ord6   p=4 e=1*1*: max E =   0, maximizers by |sigma|: 1 l^1 + 2 l^2
+ord6   p=6 e=1*1*1*: max E =   0, maximizers by |sigma|: 1 l^1 + 6 l^2 + 5 l^3
+cat    p=2 e=1*: max E =   0, maximizers by |sigma|: 1 l^1
+cat    p=4 e=1*1*: max E =   0, maximizers by |sigma|: 1 l^1 + 2 l^2
+cat    p=6 e=1*1*1*: max E =   0, maximizers by |sigma|: 1 l^1 + 6 l^2 + 5 l^3
+ord4   p=8 e=11111111: max E =   0, maximizers by |sigma|: 5 l^1 + 4 l^2
+ord3   p=6 e=11**1*: max E =   0, maximizers by |sigma|: 1 l^1 + 4 l^2 + 2 l^3

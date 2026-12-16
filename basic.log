@@ -1,0 +1,7 @@
+Tr(BA)1        max defect, p <= 4: in moments 1.05e-15, in *-moments 1.20e-15
+UAU*           max defect, p <= 4: in moments 1.11e-16, in *-moments 1.11e-16
+UA^tU*         max defect, p <= 4: in moments 1.11e-16, in *-moments 4.44e-16
+A^delta        max defect, p <= 4: in moments 0.00e+00, in *-moments 0.00e+00
+2A^delta-A^t   max defect, p <= 4: in moments 0.00e+00, in *-moments 0.00e+00
+BAB^-1         max defect, p <= 4: in moments 6.82e-16, in *-moments 2.05e+01
+BA^tB^-1       max defect, p <= 4: in moments 4.46e-16, in *-moments 2.05e+01

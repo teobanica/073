@@ -1,0 +1,1573 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,tikz}
+\usetikzlibrary{calc}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\textwidth=15.5cm \oddsidemargin=0.4cm \evensidemargin=0.4cm \textheight=22cm \topmargin=0cm
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{thma}{Theorem A}
+\newtheorem*{thmb}{Theorem B}
+\newtheorem*{thmc}{Theorem C}
+\newtheorem*{thmd}{Theorem D}
+\newtheorem*{thme}{Theorem E}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+
+\title[Wishart matrices after the cat]{Block-modified Wishart matrices after the cat}
+\author{Claude 5.5, GPT 6.3 and Teo 2.1}
+
+\begin{abstract}
+We show that the spectral arcs of Arnold's cat map give a free Poisson random measure in a block-modified Wishart model, even with one column. The same arcs give free semicircular increments at high rate, at arbitrary aspect ratios. For integral linear maps the joint limit is governed by partitions colored by successive products. Blocks can cross precisely when their relative product exchanges the coordinate subspaces. This explains the meanders of the partial transpose and gives signed versions. We also obtain a converse to the compound free Poisson formula at fixed block size and relate the group limits to truncated characters of free wreath products. In the square case the whole law is that of characters of graph products of free orthogonal quantum groups.
+\end{abstract}
+
+\maketitle
+
+{\baselineskip=13pt\tableofcontents}
+
+\section*{Introduction}
+
+A positive matrix of rank one has the form $W=YY^*$, with $Y$ a column vector. Write its entries as $Y_{xa}$, with $1\leq x\leq d$ and $a\in\mathbb Z_N$. We can transpose the $N\times N$ blocks of $W$, or perform on them the following operation, coming from Arnold's cat map \cite{aav}
+\[
+ C=\begin{pmatrix}2&1\\1&1\end{pmatrix},
+ \qquad e_{ac}\to e_{a-c,a-2c}.
+\]
+In both cases we have simply permuted the entries. Take independent standard complex Gaussian entries for $Y$, and let $d=N$ tend to infinity. What is the difference between these 2 operations?
+
+The partial transpose gives the meander moments of Fukuda and \'Sniady \cite{fsn}, with one column. The cat gives the free Bessel law of infinite order. Already the fourth alternating moments, after division of the matrices by $d$, are $4$ and $3$ respectively. We will explain this difference, and what happens for an arbitrary number of columns.
+
+Let $Y$ be of size $dn\times M$, let $W=YY^*$ and put
+\[
+ X_\Lambda=\frac1d(id\otimes\varphi)W,\qquad
+ \Lambda=\sum_{ac}e_{ac}\otimes\varphi(e_{ac}),\qquad
+ t=\frac{Mn}{d},\quad c=\frac nd .
+\]
+Thus $\Lambda$ is the Choi matrix of $\varphi$. Our convergence is in joint $*$-moments with respect to the expected normalized trace. For bounded Choi matrices at finite rate we also obtain almost sure convergence along sequences indexed by $N$. We use $t,c$ for the parameters and for their limits when this causes no confusion.
+
+For $g\in GL_{2h}(\mathbb Z)$ and $n=N^h$ let $U_g$ be the permutation matrix of $g$ acting modulo $N$ on 2 copies of $\mathbb Z_N^h$. Write $X_g=X_{U_g}$. These are the linear transpositions introduced in \cite{042}. In particular $U_C$ is the Choi matrix of the operation above. Here is our first result, with $dz$ denoting Haar probability measure on the circle.
+
+\begin{thma}
+Let $n=N$, $d,N\to\infty$ and $MN/d\to t\in(0,\infty)$. For bounded Riemann integrable functions on the circle the matrices $X_{f(U_C)}$ converge jointly to variables $x_f$ with
+\[
+ \kappa(x_{f_1},\ldots,x_{f_p})=t\int_{\mathbb T}f_1\ldots f_p\,dz .
+\]
+In particular disjoint arcs give free positive variables, of free Poisson parameters equal to $t$ times their lengths in normalized measure.
+\end{thma}
+
+Taking $f(z)=z$ gives $\pi^\infty_t$. Cutting the circle into $s$ equal arcs and replacing $z$ by the corresponding $s$-th root of unity gives $\pi^s_t$. All these constructions work with $M=1$, and the matrix to which we apply functional calculus is always $U_C$. This strengthens the iterated limit in \cite{042}. It also gives matrix models for more general jumps, including matrix-valued functions.
+
+For the joint problem let the letters $g_r$ belong to a subgroup $\Gamma\subset GL_{2h}(\mathbb Z)$, and put
+\[
+ H=\Gamma\cap\{diag(I_h,T)\mid T\in GL_h(\mathbb Z)\},
+ \qquad A_r=g_1\ldots g_{r-1}.
+\]
+We color position $r$ by $A_rH$. The colors $AH,BH$ are joined when $A^{-1}B$ is block anti-diagonal. This means that it exchanges the 2 coordinate subspaces. For a permutation $\rho$ we denote by $|\rho|$ its number of cycles, and we put $\gamma=(1\,\ldots\,p)$.
+
+\begin{thmb}
+Suppose $d,N\to\infty$, $n=N^h$, $Mn/d\to t\in(0,\infty)$ and $n/d\to c$. Then
+\[
+ \lim E\,tr(X_{g_1}\ldots X_{g_p})
+ =\delta_{g_1\ldots g_p,1}
+ \sum_{\pi} t^{|\pi^{-1}\gamma|}
+ c^{p+1-|\pi|-|\pi^{-1}\gamma|}.
+\]
+The sum is over set partitions with monochromatic blocks, written as increasing cycles. Blocks can cross only when their colors are joined. We use $0^0=1$.
+\end{thmb}
+
+At $c=0$ only noncrossing partitions occur. At $c>0$ the additional terms can be described by free and tensor products. In particular the cat becomes a Haar unitary free from the joint algebra of the flip and the Wishart entries. The following criterion tells us when the trace of the group algebra determines the free cumulants.
+
+\begin{thmc}
+Under the assumptions of Theorem B the limiting family indexed by $\Gamma$ has free cumulants
+\[
+ \kappa(x_{g_1},\ldots,x_{g_p})=t\,\delta_{g_1\ldots g_p,1}
+\]
+precisely when $H=\{1\}$ and either $c=0$ or $\Gamma$ contains no block anti-diagonal matrix. The same criterion holds for any generating family, with adjoints allowed.
+\end{thmc}
+
+For $h=1$ and one generator $\theta$ with $H=\{1\}$, the only exceptions at $c>0$ are the 4 signed flips. In particular the order alone does not determine the answer. We compute the correction for each word, including all the alternating moments of the order $4$ rotation. We also discuss a higher dimensional example of infinite order where the correction occurs.
+
+The Gaussian problem has a further parameter. Write $tr_1=tr\otimes id$, where $tr$ is normalized. For the cat and the ordinary flip $F$ we have the following result.
+
+\begin{thmd}
+Let $n=N$, $d,N\to\infty$, $t=MN/d\to\infty$ and put
+\[
+ Z_g=\frac{X_g-t(1\otimes tr_1(U_g))}{\sqrt t}.
+\]
+Then $Z_C$ tends to a standard circular variable with no further condition. For functions $f$ of bounded variation the $Z_{f(U_C)}$, centered in the same way, have a joint free Gaussian limit with covariances $\int_{\mathbb T}fg\,dz$. The variable $Z_F$ tends to a standard semicircular variable precisely when $N/(dM)\to0$. If $N/(dM)\to b\in(0,\infty)$, its limiting odd cumulants vanish and its even cumulants are $b^{j-1}$ in degree $2j$.
+\end{thmd}
+
+At fixed $n$, the limit as $d\to\infty$ is described by quantizing one leg of the Choi matrix, in the operator-valued framework of Arizmendi, Nechita and Vargas \cite{anv}. The question of when both legs can be quantized at once has a converse which is useful here.
+
+\begin{thme}
+Fix $n$, let $d\to\infty$ and assume $Mn/d\to t>0$. For a family of Choi matrices the limiting cumulants of the $X_\Lambda$ are $t\,tr(\Lambda_1\ldots\Lambda_p)$ for all words, including adjoints, if and only if
+\[
+ tr_1(B)=tr(B)1
+\]
+for every element $B$ of the unital $*$-algebra generated by the family. Equality of the laws at one positive rate suffices.
+\end{thme}
+
+The paper is organized as follows. In Sections 1-3 we discuss the fixed block problem, multiplicativity and spectral projections. Sections 4-5 contain the joint counting theorem. In Sections 6-8 we discuss independence, meanders and the spectral calculus of the cat. Sections 9-11 concern the Gaussian problem, the opposite boundary and the semicircular arcs of the cat. In Section 12 we return to the group formula and give its interpretation in terms of quantum groups. At $n=d$ the whole law, crossings included, is that of characters of a crossed product of a graph product of free orthogonal quantum groups.
+
+\section{Choi matrices and Wishart matrices}\label{s1}
+
+The Marchenko-Pastur theorem \cite{mpa} concerns the spectrum of a sample covariance matrix. If the rows have 2 indices, we can modify the correlations in one index while keeping the other one unchanged. This leads to the problem studied in \cite{anv,bmx,bn1,bn2}. We use standard complex Gaussian variables of variance one and write $Tr$ for the ordinary trace and $tr$ for the normalized trace, in any dimension.
+
+\begin{definition}
+For a linear map $\varphi:M_n(\mathbb C)\to M_n(\mathbb C)$ we use the matrices
+\[
+ \Lambda=\sum_{ac} e_{ac}\otimes\varphi(e_{ac}),\qquad
+ X_\Lambda=\frac1d(id\otimes\varphi)(YY^*),
+\]
+where $Y$ has $dn$ rows, $M$ columns and independent standard complex Gaussian entries. All the modifications in a family use the same $Y$.
+\end{definition}
+
+We put $tr_1=tr\otimes id$, the normalized trace over the first leg. We have $\Lambda_{ab,cf}=\varphi(e_{ac})_{bf}$. Thus $X_\Lambda^*=X_{\Lambda^*}$, and $\Lambda\geq0$ corresponds to a completely positive map by Choi's theorem \cite{cho}. More concretely, form the $d\times Mn$ matrix $B$ by putting $B_{x,ka}=Y_{xa,k}/\sqrt d$. We have the useful formula
+\[
+ X_\Lambda=(B\otimes1_n)(1_M\otimes\Lambda)(B^*\otimes1_n).
+\]
+In particular $X_\Lambda\geq0$ for $\Lambda\geq0$. The trace map $A\to Tr(A)1$ has Choi matrix $1$, and $X_1=BB^*\otimes1_n$. The identity map has a different Choi matrix, of rank one.
+
+For $\sigma,\tau\in S_p$ put
+\[
+ \Phi_{\sigma,\tau}(\Lambda_1,\ldots,\Lambda_p)
+ =n^{-|\sigma|-|\tau|}\sum_{i,j}\prod_{r=1}^p
+     (\Lambda_r)_{i_rj_r,i_{\sigma(r)}j_{\tau(r)}},
+ \qquad \Phi_\sigma=\Phi_{\sigma,\gamma}.
+\]
+Thus $\Phi_{\sigma,\sigma}$ is the product of the normalized traces along the cycles of $\sigma$. We compose permutations from right to left. We use both $\sigma$ and $\pi=\gamma\sigma^{-1}$ and set
+\[
+ 2k=p+1-|\sigma|-|\pi|.
+\]
+Thus $k$ is the genus of the permutation, an integer with $k\geq0$. By Biane's geodesic criterion \cite{bia}, $k=0$ precisely for noncrossing partitions $\sigma$, with their blocks cycled increasingly. Equivalently $\pi$ is such a partition.
+
+\begin{proposition}\label{wick}
+For arbitrary Choi matrices the mixed moments are
+\[
+ E\,tr(X_{\Lambda_1}\ldots X_{\Lambda_p})
+   =\sum_{\sigma\in S_p}d^{-2k}t^{|\sigma|}\Phi_\sigma(\Lambda_1,\ldots,\Lambda_p).
+\]
+Upon centering each factor by its matrix expectation $t(1_d\otimes tr_1(\Lambda_r))$, one keeps precisely the permutations without fixed points.
+\end{proposition}
+
+\begin{proof}
+In the product of entries use $Y_{x_ri_r,a_r}$ and $\bar Y_{x_{r+1}b_r,a_r}$ for the 2 Gaussian factors at position $r$. Pair the conjugate at $r$ with the unconjugated entry at $\sigma(r)$. We obtain $b_r=i_{\sigma(r)}$, $a_r=a_{\sigma(r)}$ and $x_{\gamma(r)}=x_{\sigma(r)}$. This gives $M^{|\sigma|}d^{|\pi|}$ choices, with normalization $d^{-p-1}n^{-1}$. Putting the $i,j$ sum back gives the stated formula. A fixed point makes exactly the internal contraction subtracted by centering, so the last assertion follows by inclusion-exclusion.
+\end{proof}
+
+For later use the formula admits a bound with no constant depending on the dimensions. Denote by $\|\cdot\|_p$ the Schatten norm for the normalized trace.
+
+\begin{lemma}\label{bound}
+For every $\sigma\in S_p$ we have
+\[
+ |\Phi_\sigma(\Lambda_1,\ldots,\Lambda_p)|
+ \leq n^{2k}\prod_r\|\Lambda_r\|_p.
+\]
+Thus the term of $\sigma$ in Proposition \ref{wick} is at most $t^{|\sigma|}c^{2k}\prod_r\|\Lambda_r\|_p$ in absolute value.
+\end{lemma}
+
+\begin{proof}
+Before normalization, the sum is a trace of $\bigotimes_r\Lambda_r$ against the permutations connecting the 2 sets of legs. Replace the first wiring $\sigma$ by $\gamma$. This requires $p-|\pi|$ transpositions on the first legs. With $V$ uniform among the $n^2$ clock and shift matrices $D^aS^b$, we have
+\[
+ \sum_{ij}e_{ij}\otimes e_{ji}=n\,E(V\otimes V^*).
+\]
+Indeed the matrices $V$ are an orthonormal basis for $tr$. Apply this identity independently at each transposition. After taking out $n^{p-|\pi|}$, the remaining contraction is an average of ordinary traces of products of the $\Lambda_r$ with unitary matrices inserted on their first legs. Each is bounded by $n^2\prod_r\|\Lambda_r\|_p$ by H\"older's inequality. Dividing by $n^{|\sigma|+1}$ gives the result.
+\end{proof}
+
+We recall the free compound Poisson construction, in a form convenient for arbitrary, possibly noncommuting, jumps \cite{ag,nsp,vdn}. We write $\kappa$ for free cumulants.
+
+\begin{definition}
+For a tracial probability space $(D,\tau)$ the free Poisson map $\Pi_t$ is a linear map preserving adjoints, characterized in joint $*$-law by
+\[
+ \kappa(\Pi_t(b_1),\ldots,\Pi_t(b_p))=t\,\tau(b_1\ldots b_p)
+\]
+for all $p\geq1$ and all $b_1,\ldots,b_p\in D$.
+\end{definition}
+
+For bounded jumps, take $K>t$ free copies of $D\otimes\mathbb C^2$, with a projection $q$ of trace $t/K$ in the second factor. Sum the copies of $b\otimes q$. The cumulants of a single copy are $(t/K)\tau(b_1\ldots b_p)+O(K^{-2})$ by the moment-cumulant formula. They add over the copies, proving existence by passage to the limit. The limit preserves positivity at every matrix level, as seen by testing on polynomial vectors in the GNS construction. The exponential moment bounds from the noncrossing formula give bounded operators in the tracial realization. At $t=1$ the familiar realization is $a^*ba$, with $a$ standard circular and free from $D$.
+
+\begin{theorem}\label{choimodel}
+At fixed $n$, as $d\to\infty$ with $Mn/d\to t>0$, we have
+\[
+ X_\Lambda\longrightarrow(\Pi_t\otimes id)(\Lambda)
+\]
+jointly in $*$-moments for any family of maps, with the normalized trace on the second factor.
+\end{theorem}
+
+\begin{proof}
+By multilinearity take $\Lambda_r=D_r\otimes B_r$. Only $k=0$ survives. For $\sigma\in NC(p)$ the contribution is
+\[
+ t^{|\sigma|}tr(B_1\ldots B_p)
+ \prod_{V\in\sigma}tr\left(\prod_{r\in V}D_r\right).
+\]
+The product within each block is in increasing order. Summing gives the moment of $\Pi_t(D_r)\otimes B_r$ by the definition of $\Pi_t$. Adjoint letters are covered by the same calculation.
+\end{proof}
+
+Thus the limit keeps the second leg of $\Lambda$ as it is, and quantizes the first one.
+\[
+\begin{tikzpicture}[scale=1]
+\node at (-1.9,0.8) {$X_\Lambda\ \to$};
+\draw[thick] (0,0) rectangle (1.4,1.6); \node at (0.7,0.8) {$\Lambda$};
+\draw[magenta,very thick] (-0.9,1.2) -- (0,1.2); \draw[magenta,very thick] (1.4,1.2) -- (2.3,1.2);
+\draw[thick] (-0.9,0.4) -- (0,0.4); \draw[thick] (1.4,0.4) -- (2.3,0.4);
+\node[magenta] at (3.1,1.2) {$\Pi_t$}; \node at (3.1,0.4) {$id$};
+\node[magenta] at (-0.45,1.45) {\small $a$}; \node[magenta] at (1.85,1.45) {\small $c$};
+\node at (-0.45,0.65) {\small $b$}; \node at (1.85,0.65) {\small $f$};
+\end{tikzpicture}
+\]
+
+This is the Wishart specialization of the block approach of Arizmendi, Nechita and Vargas \cite{anv}. In the notation $m=M/d$ of \cite{bn1,bn2} we have $t=mn$. We work throughout with integer $M$, allowing ratios to approach arbitrary admissible limits.
+
+\section{Quantizing both legs at once}\label{s2}
+
+The preceding theorem quantizes the first leg. Applying $\Pi_t$ directly to $\Lambda$ would give cumulants $t\,tr(\Lambda_1\ldots\Lambda_p)$. The usual sufficient condition for this answer compares each term of the noncrossing expansion \cite{bmx,bn2}.
+
+\begin{definition}\label{multdef}
+A family is jointly multiplicative when
+\[
+ \Phi_\sigma(\Lambda_1,\ldots,\Lambda_p)
+ =\Phi_{\sigma,\sigma}(\Lambda_1,\ldots,\Lambda_p)
+\]
+for every $\sigma\in NC(p)$ and every word in the family and its adjoints.
+\end{definition}
+
+We first give a converse to the restriction principle for scalar cumulants in the tracial setting used here. For the sufficient condition and the single operator-valued semicircular case see Nica, Shlyakhtenko and Speicher \cite{nss}. Let $\mathcal B\subset\mathcal A$ be tracial von Neumann algebras with faithful trace $\tau$ and trace-preserving conditional expectation onto $\mathcal B$. Denote the corresponding operator-valued cumulants by $K_p$. We evaluate them on the letters themselves, without inserting additional elements of $\mathcal B$. In \cite{nss} arbitrary insertions from $\mathcal B$ are used, and scalar values then characterize freeness from $\mathcal B$. Here freeness is not assumed, and the point is the converse direction.
+
+\begin{theorem}\label{restriction}
+For a family closed under adjoints the identities
+\[
+ \kappa(a_1,\ldots,a_p)=\tau(K_p(a_1,\ldots,a_p))
+\]
+hold for every word if and only if $K_p(a_1,\ldots,a_p)$ is scalar for every word.
+\end{theorem}
+
+\begin{proof}
+When all the values are scalar, we can remove interval blocks in the operator-valued moment-cumulant formula, obtaining the scalar formula. For the converse use real and imaginary parts, so that our letters are self-adjoint. We can work with any finite alphabet. Suppose $q$ is the first length with a nonscalar value and set
+\[
+ D(w)=K_q(w)-\tau(K_q(w))1,\qquad |w|=q .
+\]
+Here and below $K_q(w)$ means that the successive letters are its arguments.
+
+We use cyclic invariance of the traced contribution of a single partition, provided we rotate both the partition and the letters. For partitioned moments this follows by evaluating an interval block away from the cut and continuing by induction. In detail, for a rotation moving the first letter to the end choose an interval block avoiding that letter, collapse it to its conditional expectation and absorb this into its left neighbor. If that neighbor is the first letter, the factor moves with it by bimodularity and trace preservation. For a single block the assertion is traciality. M\"obius inversion on $NC$ gives the assertion for partitioned cumulants as well.
+
+At length $2q$, compare the 2 moment expansions, using the assumed identities. A circular interval block of size less than $q$ can be rotated into position and removed, contributing its scalar value in both expansions. After such a removal the length is less than $2q$, and the 2 evaluations agree term by term. Indeed every noncrossing partition with at least 2 blocks has at least 2 circular interval blocks, so a short one can again be removed until a single block remains. Its traced value agrees by hypothesis. Thus at length $2q$ only 2 complementary intervals of length $q$ can give a difference, as in the following picture at $q=4$.
+\[
+\begin{tikzpicture}[scale=0.95]
+\draw[gray] (0,0) circle (1.2);
+\foreach \k in {1,...,8}{\fill ({112.5-45*(\k-1)}:1.2) circle (2.3pt); \node at ({112.5-45*(\k-1)}:1.55) {\small $\k$};}
+\draw[magenta,very thick] (112.5:1.2)--(67.5:1.2)--(22.5:1.2)--(-22.5:1.2)--cycle;
+\draw[blue,very thick] (-67.5:1.2)--(-112.5:1.2)--(-157.5:1.2)--(157.5:1.2)--cycle;
+\end{tikzpicture}
+\]
+
+Write $w_r$ for the cyclic word of length $q$ starting at $r$ in a word of length $2q$. We have proved
+\[
+ 0=\sum_{r=1}^q \tau\big(D(w_r)D(w_{r+q})\big).
+\]
+The individual summands need not visibly have one sign. To separate them, take arbitrary self-adjoint matrices $B_i$ indexed by the alphabet and write $B_w$ for their ordered product. Multiply the identity by $Tr(B_{i_1}\ldots B_{i_{2q}})$ and sum over all words. Cyclicity makes the $q$ sums identical and gives
+\[
+ 0=q(\tau\otimes Tr)\left[\left(\sum_{|w|=q}D(w)\otimes B_w\right)^2\right].
+\]
+The operator inside the square is self-adjoint since reversal takes $D(w)$ to $D(w)^*$. It must vanish. On the space with basis the words of length at most $q$, let $L_i$ prepend the letter $i$, acting by zero at length $q$, and take $B_i=L_i+L_i^*$. From the empty word to a prescribed word $w$ of length $q$ only the $q$ creations contribute. The corresponding matrix coefficient is $D(w)$, a contradiction.
+\end{proof}
+
+For the model in Theorem \ref{choimodel} the conditional expectation is the trace on the random factor. Directly on simple tensors, and then by multilinearity, its cumulants are
+\[
+ K_p(X_1 b_1,\ldots,X_{p-1}b_{p-1},X_p)
+ =t\,tr_1\big(\Lambda_1(1\otimes b_1)\ldots(1\otimes b_{p-1})\Lambda_p\big),
+\]
+where here $X_i=(\Pi_t\otimes id)(\Lambda_i)$ and $b_i\in M_n(\mathbb C)$. Indeed nested multiplication of the second factors leaves their order unchanged.
+
+\begin{theorem}\label{criterion}
+For a family of Choi matrices the following are equivalent.
+\begin{enumerate}
+\item Quantizing one leg and quantizing both legs give the same joint $*$-law at some $t>0$.
+\item On the generated unital $*$-algebra we have $tr_1(B)=tr(B)1$.
+\item The family is jointly multiplicative.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(1)\implies(2)$. Quantizing both legs gives the cumulants $t\,tr(\Lambda_1\ldots\Lambda_p)$, which are the traces of the above $K_p$. Thus (1) is the hypothesis of Theorem \ref{restriction}, which gives $tr_1(B)$ scalar for every word $B$, hence on the generated algebra.
+
+$(2)\implies(3)$. In $\Phi_\sigma$ with $\sigma\in NC(p)$, an interval block contributes $tr_1$ of its product. A scalar value can be taken out and the block erased, and by induction we obtain $\Phi_{\sigma,\sigma}$.
+
+$(3)\implies(1)$. Summing over $\sigma\in NC(p)$ with weights $t^{|\sigma|}$, as in the proof of Theorem \ref{choimodel}, gives the moments of $\Pi_t$ applied to both legs. This holds at every rate $t>0$.
+\end{proof}
+
+We can now prove Theorem E from the introduction. It says that the compound free Poisson formula at fixed block size holds exactly in the multiplicative case, and only there.
+
+\begin{theorem}\label{thme}
+Fix $n$, let $d\to\infty$ and assume $Mn/d\to t>0$. For a family of Choi matrices the limiting cumulants of the $X_\Lambda$ are $t\,tr(\Lambda_1\ldots\Lambda_p)$ for all words, including adjoints, if and only if
+\[
+ tr_1(B)=tr(B)1
+\]
+for every element $B$ of the unital $*$-algebra generated by the family. Equality of the laws at one positive rate suffices.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{choimodel} the limit is obtained by quantizing the first leg, while the cumulants $t\,tr(\Lambda_1\ldots\Lambda_p)$ are those obtained by quantizing both legs. Thus the assertion is the equivalence between (1) and (2) in Theorem \ref{criterion}, the implication from (3) to (1) holding at every rate.
+\end{proof}
+
+There is also a short direct test for $(3)\implies(2)$. Use $2$ consecutive blocks spelling $w,w^*$ in Definition \ref{multdef}. The difference is
+\[
+ \|tr_1(w)-tr(w)1\|_2^2 .
+\]
+For uniformly bounded families varying with $n$, termwise asymptotic multiplicativity is therefore equivalent to this expression tending to zero for each fixed word. Sufficiency follows by interval removal, using the $L^2$ contraction of $tr_1$ and uniform bounds on the other factors. At a fixed dimension it suffices to check words of length at most $n^4-1$, since the increasing spans of words stabilize as soon as 2 successive spans agree.
+
+For a normal matrix it suffices to test its spectral projections. In \cite{anv} the legs of the Choi matrix are in the opposite order, and the condition (UC) asks that the partial trace of each spectral projection over the input leg be scalar. In the self-adjoint case this identifies (UC) with the multiplicativity used here. The restriction theorem explains why cancellation between different partitions cannot give an additional case at an isolated positive value of $t$.
+
+\section{Examples and spectral projections}\label{s3}
+
+Let us see how the usual examples work with the partial trace test. For a normal Choi matrix $\Lambda$ of law $\rho$, the predicted law is the compound free Poisson $*$-law $\pi_{t\rho}$ of $\Pi_t(\Lambda)$. We write $\pi_t$ for the free Poisson law with jump $1$, and $\pi^s_t$ for uniform jumps on the $s$-th roots, as in \cite{042}. Put
+\[
+ P=\frac1n\sum_{ac}e_{ac}\otimes e_{ac},\qquad
+ F=\sum_{ac}e_{ac}\otimes e_{ca},\qquad Q=\sum_a e_{aa}\otimes e_{aa}.
+\]
+Thus $P$ projects onto the normalized maximally entangled vector, $F$ flips the 2 factors, and $Q$ projects onto the diagonal. Below $A^\delta$ denotes the diagonal part of $A$.
+
+\begin{proposition}
+Each of the following maps has a multiplicative Choi matrix, with the indicated spectral law.
+\[
+\begin{array}{|c|c|c|}
+ \hline
+ \varphi(A)&\Lambda&\rho\\ \hline
+ Tr(A)1&1&\delta_1\\ \hline
+ A&nP&(1-1/n^2)\delta_0+\delta_n/n^2\\ \hline
+ A^t&F&\frac{n+1}{2n}\delta_1+\frac{n-1}{2n}\delta_{-1}\\ \hline
+ A^\delta&Q&(1-1/n)\delta_0+\delta_1/n\\ \hline
+ 2A^\delta-A^t&2Q-F&\frac{n+1}{2n}\delta_1+\frac{n-1}{2n}\delta_{-1}\\ \hline
+\end{array}
+\]
+The same holds after conjugating the Choi matrix by $U\otimes V$ with $U,V\in U_n$.
+\end{proposition}
+
+\begin{proof}
+We have $tr_1(P)=1/n^2$, $tr_1(F)=tr_1(Q)=1/n$, with scalar multiples of the identity understood. Moreover $P,Q$ are projections, $F^2=1$ and $FQ=QF=Q$, so $(2Q-F)^2=1$. The partial traces of all powers are scalar and determine the displayed laws. Conjugation changes $tr_1(B)$ into $V\,tr_1(B)V^*$.
+\end{proof}
+
+This recovers among others the Marchenko-Pastur case \cite{mpa} and the result for the twisted crossing from \cite{bmx}. The map $Tr(BA)1$ has Choi matrix $B^t\otimes1$, so arbitrary such matrices are jointly multiplicative. There is a distinction between holomorphic moments and $*$-moments in the examples of \cite{bn2}.
+
+\begin{proposition}
+For $B,C$ nonzero the map $A\to BAC$ or $A\to BA^tC$ has a multiplicative Choi matrix in $*$-moments precisely when it is a scalar multiple of a unitary conjugate of $A$ or $A^t$, respectively.
+\end{proposition}
+
+\begin{proof}
+The Choi matrix is $(1\otimes B)L(1\otimes C)$ with $L=nP$ or $F$. We have $tr_1(\Lambda)=BC/n$, and $tr_1(\Lambda\Lambda^*)$, $tr_1(\Lambda^*\Lambda)$ are strictly positive scalar multiples of $BB^*$, $C^*C$, respectively. This follows by multiplication for $P$, and from $F(1\otimes D)F=D\otimes1$ for $F$. The criterion gives the necessity, and the preceding proposition gives sufficiency.
+\end{proof}
+
+The 4 untwisted examples above are the 4 partitions in $P_{even}(2,2)$, with the 2 upper points carrying $a,c$ and the lower ones carrying $b,f$.
+\[
+\begin{tikzpicture}[scale=0.9]
+\foreach \x/\lab in {0/A,3/A^t,6/Tr(A)1,9/A^\delta} {
+\foreach \y in {0,1} {\fill (\x,\y) circle (1.6pt); \fill (\x+1,\y) circle (1.6pt);}
+\node at (\x+0.5,-0.55) {$\lab$};}
+\draw[magenta,thick] (0,1) -- (0,0); \draw[magenta,thick] (1,1) -- (1,0);
+\draw[magenta,thick] (3,1) -- (4,0); \draw[magenta,thick] (4,1) -- (3,0);
+\draw[magenta,thick] (6,1) to[bend right=50] (7,1); \draw[magenta,thick] (6,0) to[bend left=50] (7,0);
+\draw[magenta,thick] (9,1) -- (10,1) -- (10,0) -- (9,0) -- cycle;
+\end{tikzpicture}
+\]
+
+More generally, on $M_{N^s}(\mathbb C)$ let $a,c,b,f$ be multi-indices. An even partition $\rho$ of the 2 rows $(a,c)$ and $(b,f)$ gives the Choi entry $1$ when the indices are constant on every block, and $0$ otherwise. Symmetry means invariance under the simultaneous interchanges $a_i\leftrightarrow c_i$, $b_i\leftrightarrow f_i$. The upside-down partition, exchanging the 2 rows, has Choi matrix $F\Lambda F$. Thus the hypothesis below says that both partial traces of $\Lambda$ are scalar, that is, $\varphi$ and its adjoint are unital up to scalars.
+
+\begin{proposition}
+For a symmetric even partition, assume that the map and the map for the upside-down partition take the identity to scalar matrices. Then the Choi matrix is multiplicative.
+\end{proposition}
+
+\begin{proof}
+We recall the reduction of \cite{bmx}. For $N\geq2$, a block cannot meet 2 distinct coordinate numbers on the lower row. Otherwise at least one diagonal entry of the image of the identity would vanish, whereas the constant diagonal has a contribution. The same holds for the upper row. A block fixed by the interchange consists of one upper pair, one lower pair, or the 2 together. A block moved by it contains at most one point of each row, hence one of each by evenness, and comes with its reflected partner. Match the remaining isolated upper pairs with the lower pairs. Independent coordinate permutations now give a tensor product of the 4 basic maps. The partial traces factor, proving the result. The case $N=1$ is immediate.
+\end{proof}
+
+For $s=2$ the program \texttt{easy.py} finds $379$ even partitions, $59$ symmetric ones and $31$ passing both scalar tests. It checks the identities through degree $4$ at $N=3$. The programs \texttt{basic.py} and \texttt{twisting.py} deal with the preceding examples.
+
+A useful consequence of Theorem \ref{criterion} is that multiplicativity of a normal Choi matrix already gives the joint statement for its pieces.
+
+\begin{theorem}\label{pieces}
+Suppose $\Lambda=\sum_j\lambda_j P_j$ is normal with distinct eigenvalues. The compound free Poisson formula holds at fixed $n$ if and only if the positive matrices $X_{P_j}$ converge jointly to free Poisson variables of parameters $t\,tr(P_j)$, free from each other. In this case
+\[
+ X_\Lambda=\sum_j\lambda_j X_{P_j}
+\]
+is an exact decomposition before taking the limit.
+\end{theorem}
+
+\begin{proof}
+The projections belong to the algebra generated by $\Lambda$. By Theorem \ref{criterion} the limiting mixed cumulants of the pieces are $t\,tr(P_{j_1}\ldots P_{j_p})$, as claimed. Conversely the free decomposition gives the prescribed cumulants by multilinearity. Positivity and the identity follow from the rectangular formula in Section \ref{s1}.
+\end{proof}
+
+For the transposition the projections are $(1\pm F)/2$. The corresponding maps are proportional, when nonzero, to the Werner-Holevo channels \cite{wh}. Writing $W^\Gamma$ for the partial transpose we obtain
+\[
+ W^\Gamma=W_+-W_-,\qquad W_\pm=(id\otimes\varphi_\pm)W,\qquad
+ \varphi_\pm(A)=\frac{Tr(A)1\pm A^t}{2}.
+\]
+The variables $W_\pm/d$ become free with laws $\pi_{m(n\pm1)/2}$ for $M/d\to m$. This realizes the free difference of \cite{bn1} on the original sample. The spectral calculation is also present in \cite{anv}. For other decompositions and freeness results see Arizmendi and Mingo \cite{ami}, Arizmendi and Zazueta-Obeso \cite{azo} and Mingo and Popa \cite{mp1,mp2}.
+
+Finally take $\varphi(A)=DA$ with $D=diag(1,w,\ldots,w^{n-1})$, $w=e^{2\pi i/n}$, $n\geq2$, and $M/d\to n$. By asymptotic freeness \cite{vo3}, $X_\Lambda/n$ tends to $uv$ with $u$ uniform on the $n$-th roots, free from $v$ of law $\pi_1$. Its holomorphic moments are those of $v^{1/2}uv^{1/2}$, hence of $a^*ua$ for a standard circular $a$ free from $u$. However $\tau(uv(uv)^*)=2$, whereas the latter variable gives $1$. Thus we obtain the free Bessel law $\pi^n_1$ in moments, as in \cite{bmx,bb+}, but not in $*$-moments. The program \texttt{phases.py} compares the limiting $*$-moments with those of the free Bessel laws.
+
+\section{Linear transpositions and counting}\label{s4}
+
+Take $n=N^h$ and index the basis by $\mathbb Z_N^h$. For $g\in GL_{2h}(\mathbb Z)$ we use the permutation unitary
+\[
+ U_g(e_i\otimes e_j)=e_{i'}\otimes e_{j'},\qquad (i',j')=g(i,j)\pmod N.
+\]
+We have $U_gU_f=U_{gf}$ and $U_g^*=U_{g^{-1}}$. The linear transposition $\varphi_g$ is defined by this Choi matrix. Thus $X_g=X_{U_g}$, including $X_1$ for the trace map. These conventions are those of \cite{042}.
+
+For instance the shear $g=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ gives $\varphi_g(e_{ac})=e_{a-c,a-c}$. Its output is diagonal and consists of the sums along the cyclic diagonals. At $N=5$ this looks as follows.
+\[
+\begin{tikzpicture}[scale=0.55]
+\foreach \a in {0,...,4} { \foreach \c in {0,...,4} {
+\pgfmathtruncatemacro{\x}{mod(\a-\c+5,5)}
+\pgfmathsetmacro{\shade}{15+17*\x}
+\fill[magenta!\shade] (\c,4-\a) rectangle (\c+1,5-\a);
+\draw[black!40] (\c,4-\a) rectangle (\c+1,5-\a);}}
+\draw[->,thick] (5.8,2.5) -- (7.6,2.5); \node at (6.7,3.1) {$\varphi_g$};
+\foreach \x in {0,...,4} {
+\pgfmathsetmacro{\shade}{15+17*\x}
+\fill[magenta!\shade] (8.5+\x,4-\x) rectangle (9.5+\x,5-\x);}
+\draw[black!40] (8.5,0) rectangle (13.5,5);
+\end{tikzpicture}
+\]
+
+Indeed after reordering the basis the blocks of $dX_g$ are $\sum_a Y_aY_{a-x}^*$, with $Y_a$ formed from the rows indexed by $a$. Each is a compound Wishart matrix with a cyclic shift on the column indices, as in \cite{mis}. At prime $N$ the fixed size limit is the mixture of $\pi_t$ and $\pi^N_t$ with weights $1/N$ and $1-1/N$, by separating the zero shift.
+
+The general counting argument uses the following elementary fact. For an integer matrix $D$ with $l$ columns, rank $r$ over $\mathbb Q$ and nonzero Smith entries $s_1,\ldots,s_r$, we have
+\[
+ \#\ker_{\mathbb Z_N}D=N^{l-r}\prod_{i=1}^r\gcd(N,s_i).
+\]
+In particular $tr(U_g)=n^{-2}\#\ker_{\mathbb Z_N}(g-1)\to\delta_{g,1}$. All error constants in what follows are for fixed words, or uniformly for bounded lengths over a fixed finite alphabet.
+
+\begin{definition}
+For a subgroup $\Gamma\subset GL_{2h}(\mathbb Z)$ we put
+\[
+ H=\{g\in\Gamma\mid g=diag(I_h,T),\ T\in GL_h(\mathbb Z)\}.
+\]
+These are precisely the elements acting only on the second leg.
+\end{definition}
+
+We keep every permutation in the Wick expansion. For $\sigma\in S_p$, let $V=V(\sigma,g)$ be the set of solutions over $\mathbb Z_N^h$ of
+\[
+ v_r=(i_r,j_r)=g_r(i_{\sigma(r)},j_{r+1}),\qquad 1\leq r\leq p ,
+\]
+where the $j$ indices are cyclic. Substituting the entries of the permutation matrices gives $\Phi_\sigma=n^{-|\sigma|-1}\#V$. Consequently the exact contribution of $\sigma$ is
+\[
+ t^{|\sigma|}c^{2k}P_N,\qquad
+ \pi=\gamma\sigma^{-1},\qquad
+ P_N=\frac{\#V}{n^{p+2-|\pi|}}.
+\]
+We will interpret $P_N$ as a probability. The useful permutation is now $\pi$. Its inverse sends $r$ to $\sigma(r-1)$, with the cyclic convention.
+
+Write $J_0x=(x,0)$ and $J_0^t(x,y)=x$. For $1\leq r\leq p+1$ put
+\[
+ A_r=g_1\ldots g_{r-1},\qquad
+ B_r=A_rJ_0,\qquad L_r=J_0^t A_r^{-1}.
+\]
+In particular $A_1=1$ and $L_r B_r=1$. The upper indices in the equations for $V$ are permuted, so we consider their differences around the cycles of $\pi$.
+
+\begin{lemma}\label{transport}
+A solution is determined by $v_1$ and the differences
+\[
+ u_r=i_{\pi^{-1}(r)}-i_r,\qquad
+ \sum_{r\in D}u_r=0\quad(D\text{ a cycle of }\pi).
+\]
+There are $n^{p+2-|\pi|}$ choices of these data before imposing the remaining equations. Either all choices work for every $N$, or $P_N=O(N^{-1})$.
+\end{lemma}
+
+\begin{proof}
+Put $z_r=A_rv_r$ and $v_{p+1}=v_1$, $u_{p+1}=u_1$. Then
+\[
+ z_{r-1}=z_r+B_r u_r,\qquad 2\leq r\leq p+1 .
+\]
+Starting from $z_1=v_1$, compute $z_2,\ldots,z_p$ in this order. The last equation demands closure at $z_{p+1}=A_{p+1}v_1$. We must also recover the prescribed differences from $i_r=L_rz_r$. These are all the restrictions. Eliminate one difference per cycle using its zero sum. The remaining data are free before these tests, and all the tests are homogeneous integer linear equations. A nonzero equation costs a factor $O(N^{-1})$ by Smith normal form. This proves the alternative, including for composite $N$.
+\end{proof}
+
+We describe when the equations on the data vanish identically over the integers. Recall that 2 blocks cross if their elements occur in alternating order at 4 distinct positions around the circle.
+
+\begin{definition}
+For a word $g_1,\ldots,g_p$ call $\pi$ admissible when the following conditions hold.
+\begin{enumerate}
+\item The total product $A_{p+1}$ is $1$.
+\item Each cycle is written in increasing cyclic order and the color $A_rH$ is constant on it.
+\item If $2$ cycles cross, the relative matrix $A_r^{-1}A_s$ is block anti-diagonal for $r,s$ in the $2$ cycles.
+\end{enumerate}
+The last condition is independent of the $2$ representatives.
+\end{definition}
+
+The color amounts to the pair $(B_r,L_r)$. Indeed equality of $B_r,B_s$ says that $A_r^{-1}A_s$ fixes the first coordinate space pointwise. Equality of $L_r,L_s$ says that its first row of blocks is $(I,0)$. Together these conditions mean exactly $A_r^{-1}A_s\in H$.
+
+\begin{theorem}\label{count}
+For every word of integral linear transpositions and every $\sigma\in S_p$ we have
+\[
+ P_N=\begin{cases}
+ 1 &\text{if }\pi=\gamma\sigma^{-1}\text{ is admissible},\\
+ O(N^{-1}) &\text{otherwise}.
+ \end{cases}
+\]
+In the first case the equality is exact at every modulus.
+\end{theorem}
+
+\begin{proof}
+Work over $\mathbb Q$ to test whether all the data of Lemma \ref{transport} work. First set $u=0$. Closure for arbitrary $v_1$ forces $A_{p+1}=1$. We then have $z_r=v_1$, so compatibility of the zero differences forces $L_r$ to be constant along each cycle. For general $u$ closure now reads
+\[
+ \sum_{r=1}^p B_r u_r=0.
+\]
+Choosing $x,-x$ at any 2 positions of the same cycle proves that $B_r$ is also constant on each cycle, and these equalities suffice for closure.
+
+Fix a cycle $D$ and $r\in D$, and write $s=\pi^{-1}(r)$. Using the forward circular interval from $s$ to $r$, the remaining compatibility equation is
+\[
+ u_r=i_s-i_r=L_D\sum_{a\in(s,r]} B_a u_a .
+\]
+For a singleton use the full circle, whose sum is zero. Otherwise the term at $r$ is $u_r$, and the terms strictly between $s$ and $r$ must sum to zero after applying $L_D$. Since $L_DB_D=1$, an intermediate point of $D$ is impossible. Indeed we could put $x$ there and $-x$ at $r$. Thus $s$ is precisely the previous point of $D$ in the circular order.
+
+A second cycle $D'$ lying wholly in this gap or wholly outside it contributes zero. If it has points on both sides, the sum of its differences in the gap is arbitrary, so we need $L_DB_{D'}=0$. This happens as a requirement for some gap exactly when the 2 blocks cross. Interchanging them gives $L_{D'}B_D=0$ as well.
+
+For $T=A_r^{-1}A_a$, $r\in D$, $a\in D'$, the 2 conditions say that the top left blocks of $T$ and $T^{-1}$ are zero. The first sends the first coordinate space onto the second and the second sends the second coordinate space back onto the first under $T$. Thus $T$ is block anti-diagonal. Conversely these conditions make every gap sum vanish. All the tests now hold identically, and Lemma \ref{transport} gives the assertion.
+\end{proof}
+
+The argument keeps track of more than the leading power. Write $V_{\mathbb Q}$ for the solution space of the same equations over $\mathbb Q$ and $s_i$ for the nonzero Smith entries of their matrix. Then
+\[
+ P_N=N^{-\delta}\prod_i\gcd(N,s_i),\qquad
+ \delta=h(p+2-|\pi|)-\dim_{\mathbb Q}V_{\mathbb Q}\geq0 .
+\]
+For $\delta=0$ the product is always $1$. For $\delta>0$ the arithmetic factors can matter in a different scaling, as we will see in Section \ref{s11}.
+
+\section{Joint limits and group criteria}\label{s6}
+
+We can now let $d,n$ grow together, with no restriction that the number of columns should grow. Since $t=Mc$, for a positive limiting $t$ a positive limiting $c$ means that $M$ is eventually a fixed integer. We denote the set of admissible permutations by $\mathcal P(g_1,\ldots,g_p)$. We can now prove Theorem B from the introduction, in the following form.
+
+\begin{theorem}\label{joint}
+Suppose $d,N\to\infty$, $n=N^h$, $Mn/d\to t\in(0,\infty)$ and $n/d\to c$. Then
+\[
+ \lim E\,tr(X_{g_1}\ldots X_{g_p})
+ =\sum_{\pi\in\mathcal P(g_1,\ldots,g_p)}
+ t^{|\pi^{-1}\gamma|}c^{p+1-|\pi|-|\pi^{-1}\gamma|}.
+\]
+Thus the sum is over set partitions with monochromatic blocks, written as increasing cycles, $2$ blocks being allowed to cross only when their colors are joined, and the moment vanishes unless $g_1\ldots g_p=1$. At $M$ fixed the weight is $c^{p+1-|\pi|}M^{|\pi^{-1}\gamma|}$, and the formula holds for all words involving adjoints.
+\end{theorem}
+
+\begin{proof}
+Use Proposition \ref{wick} and Theorem \ref{count}, changing the summation variable by $\sigma=\pi^{-1}\gamma$. The error in the formula with the actual parameters is $O(N^{-1})$ on bounded sets of rates, since $c\leq t$. When $t\to0$, every moment of positive length goes to zero by the same estimate.
+\end{proof}
+
+The noncrossing terms can also be computed directly, with sharper error terms, and in a form which covers iterated limits as well. The following computation detects all obstructions at the level of noncrossing partitions. Write $g=\left(\begin{smallmatrix}P&Q\\R&T\end{smallmatrix}\right)$ and $C_g=tr_1(U_g)$.
+
+\begin{lemma}\label{defect}
+Let $r$ and $s$ be the ranks over $\mathbb Q$ of $[I-P,\,-Q]$ and $\binom{I-P}{R}$ respectively. Then
+\[
+ \|C_g\|_2^2
+ =\frac{1}{n^3}\#\ker_{\mathbb Z_N}[I-P,\,-Q]\,
+                  \#\ker_{\mathbb Z_N}\binom{I-P}{R}
+ =O(N^{-r-s}).
+\]
+In particular $C_g\to0$ in normalized $L^2$ for $g\in\Gamma-H$, while $1\otimes C_g=U_g$ on $H$.
+\end{lemma}
+
+\begin{proof}
+The entry $(C_g)_{zy}$ is $1/n$ times the number of $x$ with $(I-P)x=Qy$ and $z=Rx+Ty$. Squaring counts a second $x'$ with the same $y,z$. The difference $x'-x$ is exactly a free choice in the second kernel. This gives the formula, and $r=s=0$ is equivalent to membership in $H$.
+\end{proof}
+
+Let $\lambda_g$ be the unitaries of the group algebra, with trace $\tau(\lambda_g)=\delta_{g,1}$. The trace-preserving conditional expectation $E_H$ onto the subgroup algebra keeps the terms in $H$ and kills the others. We call the variables $\Pi_t(\lambda_g)$ the group compound free Poisson family.
+
+\begin{theorem}\label{planar}
+Let $d,N\to\infty$ with $Mn/d\to t>0$ and $n/d\to0$, or first let $d\to\infty$ at fixed $n$ and rate $t$, and then $N\to\infty$. The limiting moments of the $X_g$ are computed by the noncrossing formula with subgroup-valued cumulants
+\[
+ K_p(x_{g_1}b_1,\ldots,x_{g_{p-1}}b_{p-1},x_{g_p})
+ =t E_H(\lambda_{g_1} b_1\ldots b_{p-1}\lambda_{g_p}),
+\]
+followed by $\tau$, with $b_i$ in the subgroup algebra. The scalar group formula holds for a generating set precisely when $H=\{1\}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{bound} only noncrossing permutations contribute. For an interval block with product $g$, its contraction is $C_g$. Off $H$ it vanishes in $L^2$ by Lemma \ref{defect}. The remaining contractions use multiplication by contractions and normalized partial traces, hence cannot increase this error. On $H$ insert $U_g=1\otimes C_g$ into the next letter. Continue until the last trace, which converges to the canonical trace. Inserting subgroup elements between letters gives the same calculation, proving the formula.
+
+If $H$ is trivial the surviving partitions have product $1$ on every block. Conversely let a word $w$ in signed generators represent an element of $H-\{1\}$. In $ww^*$ the 2 interval blocks $w,w^*$ give the additional contribution $t^2$. All terms are positive or zero, and every partition with trivial block products still gives its full weight. This proves necessity.
+\end{proof}
+
+For comparison with the bounds of \cite{042}, the first interval with product outside $H$ costs $O(N^{-\max(r,s)})$. Indeed $C_g$ is entrywise positive or zero with row and column sums at most one. These properties are preserved by multiplication, insertion on the second leg and normalized partial trace. The complementary part of the circle thus gives a matrix $D$ of the same kind, contracted as $tr(C_gD)$. The sum of the entries of $C_g$ divided by $n$ is $O(N^{-r})$ and its largest entry is $O(N^{-s})$ by the 2 kernel counts. Either bound applies to the trace. In particular the rate $O(N^{-h})$ holds when one of the 2 ranks is $h$ for every element outside $H$.
+
+Nondegeneracy in the sense of \cite{042} asks that no nonzero vector $(x,0)$ is fixed by a power $\theta^k\neq1$. This means $s=h$ for every element of the cyclic group other than $1$. Thus Theorem \ref{planar} contains the main result of \cite{042}, with its rate $O(N^{-h})$. The condition $H=\{1\}$ is strictly weaker, as the rank one shear below shows.
+
+When $h=1$ the obstruction is exactly $diag(1,-1)\in\Gamma$. All subgroups of $SL_2(\mathbb Z)$ pass the test. For larger $h$ it suffices to exclude a nontrivial action entirely on the second leg. For example, a shear of rank one in a single coordinate passes even when $h>1$ and both ranks are less than $h$.
+
+Thus seeing the group in the jump distribution requires 2 separate tests. We can now prove Theorem C from the introduction, which reads as follows.
+
+\begin{theorem}\label{group}
+Under the hypotheses of Theorem \ref{joint} the limiting family indexed by $\Gamma$ has free cumulants
+\[
+ \kappa(x_{g_1},\ldots,x_{g_p})=t\,\delta_{g_1\ldots g_p,1}
+\]
+precisely when $H=\{1\}$ and either $c=0$ or $\Gamma$ contains no block anti-diagonal matrix. The same criterion holds for any generating family, with adjoints allowed.
+\end{theorem}
+
+\begin{proof}
+When one of the last 2 conditions holds, only noncrossing terms contribute, so Theorem \ref{planar} applies. The obstruction from a nontrivial $H$ persists for $c>0$ since all extra terms have positive weights.
+
+Suppose now that $c>0$ and some word $w$ of length $l$ in the signed generators represents a block anti-diagonal element $g$. Consider $ww^*ww^*$. The prefixes at positions $1,l+1,2l+1,3l+1$ are $1,g,1,g$. Pair the first and third of these positions and the second and fourth, leaving the other positions as singletons of $\pi$. This gives an admissible crossing.
+\[
+ \begin{tikzpicture}[scale=.85]
+ \foreach \a/\b in {135/1,45/g,-45/1,-135/g}{
+ \fill (\a:1.35) circle(2pt);
+ \node at (\a:1.72) {$\b H$};}
+ \draw[thin,gray] (0,0) circle(1.35);
+ \draw[magenta,very thick] (135:1.35)--(-45:1.35);
+ \draw[blue,very thick] (45:1.35)--(-135:1.35);
+ \foreach \a/\b in {90/w,0/w^*,-90/w,180/w^*}
+ \node at (\a:1.70) {$\b$};
+ \end{tikzpicture}
+\]
+The 2 interlacing transpositions split and then rejoin the cycle $\gamma$, so $|\pi^{-1}\gamma|=1$ and the extra weight is $tc^2$. No cancellation is possible. The same arguments apply to the family indexed by $\Gamma$ and to a generating family.
+\end{proof}
+
+The variables in the group formula are generally far from free. For 2 distinct generators the mixed cumulant on $g,f,f^{-1},g^{-1}$ is $t$. At rate one the entire family can be written as $a^*\lambda_g a$, with $a$ standard circular free from the group algebra.
+
+For examples put
+\[
+ F=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ T_3=\begin{pmatrix}0&1\\-1&-1\end{pmatrix},\quad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ T_6=\begin{pmatrix}0&1\\-1&1\end{pmatrix}.
+\]
+We use the same letter $F$ for the permutation of the indices and for its flip matrix. Since $FT_jF=T_j^{-1}$ for $j=3,6$, we obtain groups of orders $6,12$ respectively, with the first one isomorphic to $S_3$. Neither contains $diag(1,-1)$, as one sees by listing $T_j^r,FT_j^r$. Also $J^{-1}$ and $T_3^{-1}J=\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)$ generate $SL_2(\mathbb Z)$ by the Euclidean algorithm. All 3 groups have the scalar group limit for $c=0$, and all 3 acquire crossing terms for $c>0$. By contrast $JF=diag(1,-1)$, so the dihedral group of order $8$ generated by $J,F$ already fails the first test. The program \texttt{families.py} illustrates these computations.
+
+These examples, together with the cyclic ones and the group generated by $C,F$ studied in Section \ref{s7}, are summarized below. Here $D_6$ and $D_4$ are the dihedral groups of orders $12$ and $8$, and the last column says whether admissible crossings occur for $c>0$.
+\[
+\begin{array}{|c|c|c|c|c|c|}
+\hline
+\text{generators}&\Gamma&H&\text{anti-diagonal}&c=0&c>0\\ \hline
+F&\mathbb Z_2&\{1\}&F&\pi^2_t&\text{crossings}\\ \hline
+J&\mathbb Z_4&\{1\}&\pm J&\pi^4_t&\text{crossings}\\ \hline
+T_3&\mathbb Z_3&\{1\}&\text{none}&\pi^3_t&\text{none}\\ \hline
+T_6&\mathbb Z_6&\{1\}&\text{none}&\pi^6_t&\text{none}\\ \hline
+C&\mathbb Z&\{1\}&\text{none}&\pi^\infty_t&\text{none}\\ \hline
+F,T_3&S_3&\{1\}&F&\Pi_t(\lambda_g)&\text{crossings}\\ \hline
+F,T_6&D_6&\{1\}&\pm F&\Pi_t(\lambda_g)&\text{crossings}\\ \hline
+J,T_3&SL_2(\mathbb Z)&\{1\}&\pm J&\Pi_t(\lambda_g)&\text{crossings}\\ \hline
+C,F&\mathbb Z*\mathbb Z_2&\{1\}&F&\Pi_t(\lambda_g)&\text{crossings}\\ \hline
+F,J&D_4&\{1,diag(1,-1)\}&\pm F,\pm J&\text{subgroup valued}&\text{crossings}\\ \hline
+\end{array}
+\]
+The last row is the only one with $H$ nontrivial, and there the limit at $c=0$ is given by the subgroup-valued cumulants of Theorem \ref{planar}. In the cyclic cases the law at $c=0$ is the free Bessel law of the corresponding order.
+
+Here is a useful strengthening of the convergence at finite rate. The estimate applies to arbitrary bounded Choi matrices.
+
+\begin{proposition}\label{as}
+For a fixed word in matrices $X_\Lambda$ with uniformly bounded $\|\Lambda\|$ and $t$, the variance of its normalized trace is $O(d^{-2})$. In particular along a sequence indexed by $N$ as in Theorem \ref{joint}, convergence holds almost surely for each fixed word.
+\end{proposition}
+
+\begin{proof}
+Use the rectangular formula of Section \ref{s1}. In differentiating a trace of length $p$, there are $2p$ choices of a factor $B$ or $B^*$. For a variation $D$ in $B$ we have $\|D\otimes1_n\|_{HS}=\sqrt n\|D\|_{HS}$ with ordinary Hilbert-Schmidt norm. Cauchy-Schwarz inside the trace gives the bound
+\[
+ C_p d^{-1/2}\|B\|^{2p-1}\|D\|_{HS}
+\]
+for the differential. The entries of $B$ have variance $1/d$, so the Gaussian Poincar\'e inequality applied to real and imaginary parts bounds the variance by $C_p d^{-2}E\|B\|^{4p-2}$. These moments are bounded for $Mn/d$ bounded. Indeed take $1/4$-nets of the 2 unit spheres, of sizes at most $9^{2d}$ and $9^{2Mn}$. The norm is at most twice the maximum scalar product on the nets, and each such scalar product has tail $\exp(-d x^2)$ at $x$. Integration of the union bound above a sufficiently large constant gives the assertion. Finally $d\geq n/\sup t$ and $n=N^h$, so the variances are summable.
+\end{proof}
+
+\section{Free and tensor product models}\label{s7}
+
+Why do the 2 coordinate subspaces occur in the crossing rule? With one column, reshape $Y/\sqrt d$ into a $d\times n$ matrix $G$. In computing the moments we encounter the conjugates
+\[
+ U_g(G^*G\otimes 1)U_g^* .
+\]
+For the identity and the flip these are $G^*G\otimes 1$ and $1\otimes G^*G$. They commute and their traces factor. For the identity and the cat we will find 2 free copies of the same variable in the limit. The general answer is a mixture of these 2 kinds of independence, indexed by a graph, as in Mlotkowski \cite{mlo}, see also Ebrahimi-Fard, Patras and Speicher \cite{eps} and Speicher and Wysoczanski \cite{sw}.
+
+Except in Proposition \ref{noedge}, throughout this section $M$ is fixed, $d,N\to\infty$ and $n/d\to c>0$. Let $G_i$ be the $d\times n$ matrix formed from column $i$ of $Y/\sqrt d$. We take as our basic family
+\[
+ R_{ij}=c\,\Pi_{M/c}(e_{ij}),\qquad 1\leq i,j\leq M,
+\]
+using the normalized trace on $M_M(\mathbb C)$. Thus $R_{ij}^*=R_{ji}$, and
+\[
+ \kappa(R_{i_1j_1},\ldots,R_{i_pj_p})
+ =c^{p-1}\prod_{r=1}^p\delta_{j_r i_{r+1}},
+ \qquad i_{p+1}=i_1 .
+\]
+We can take these variables in a tracial von Neumann algebra. Indeed the matrix $R=(R_{ij})$ is positive by the free Bernoulli approximation of $\Pi$, since $(e_{ij})_{ij}$ is positive. Its moments for the normalized matrix trace are
+\[
+ \sum_{\pi\in NC(p)} c^{p-|\pi|}M^{|\pi^{-1}\gamma|-1}
+ =\sum_{\pi\in NC(p)} t^{p-|\pi|},\qquad t=Mc.
+\]
+These are the moments of $t$ times a free Poisson variable of parameter $1/t$. In particular the matrix and its entries are bounded in the tracial representation. Indeed for a matrix polynomial $B$ with $tr(B^*B)=1$, repeated Cauchy-Schwarz gives, for $k$ a power of $2$,
+\[
+ \|RB\|_2\leq tr(B^*R^{2k}B)^{1/(2k)}
+ \leq \|BB^*\|_2^{1/(2k)}tr(R^{4k})^{1/(4k)}.
+\]
+Letting $k\to\infty$ gives a bound independent of $B$.
+
+We now take a copy $R_{ij}^{a}$ of the family at each color $a=gH$. Write $L_1,L_2$ for the 2 coordinate subspaces of $\mathbb Q^{2h}$. A color determines an ordered pair $(gL_1,gL_2)$, and several colors can give the same pair. We use a copy of the following construction on each pair of subspaces.
+For each ordered pair take the free product of its copies. For each unordered pair take the tensor product of the 2 orders, using the scalars for a missing order. Finally take the free product over the unordered pairs.
+We use the product traces throughout, and denote the resulting algebra by $\mathcal A$. Indeed, 2 colors are joined precisely when their ordered pairs are reverses of each other. The graph is a union of complete bipartite graphs and isolated vertices. For instance, for the group $S_3$ generated by $F,T_3$ the only anti-diagonal element is $F$, so the graph is the perfect matching $g\leftrightarrow gF$, permuted by left translations.
+\[
+\begin{tikzpicture}[scale=1.1]
+\foreach \x/\a/\b in {0/1/F,2.6/T_3/T_3F,5.2/T_3^2/T_3^2F}{
+\fill[magenta] (\x,1.2) circle (2.4pt); \fill[magenta] (\x,0) circle (2.4pt);
+\draw[magenta,very thick] (\x,0)--(\x,1.2);
+\node at (\x,1.62) {$\a$}; \node at (\x,-0.42) {$\b$};}
+\draw[->,blue,thick] (0.35,1.35) to[bend left=18] (2.25,1.35);
+\draw[->,blue,thick] (2.95,1.35) to[bend left=18] (4.85,1.35);
+\node[blue] at (1.3,1.95) {\small $T_3$}; \node[blue] at (3.9,1.95) {\small $T_3$};
+\end{tikzpicture}
+\]
+Each edge gives a pair of tensor independent copies, and the 3 pairs are free from each other.
+
+\begin{lemma}
+For a word of entries $R^{a_r}_{i_rj_r}$ the trace of the product is
+\[
+ \sum_{\pi} c^{p-|\pi|}\prod_r\delta_{j_r i_{\pi(r)}},
+\]
+where the cycles are increasing and monochromatic, and crossings are allowed only between joined colors.
+\end{lemma}
+
+\begin{proof}
+For one order the free moment formula gives monochromatic noncrossing partitions. Taking the tensor product allows the 2 partitions to interlace arbitrarily. Finally, to see the effect of the last free product, draw the convex hulls of the blocks in a disk. Group the blocks into connected components of the union of the hulls. The resulting partition is noncrossing, since 2 disjoint connected polygonal sets cannot connect alternating boundary points. Each component belongs to one unordered pair. Conversely one can fill each block of such a noncrossing partition independently with a connected diagram for its pair. The weights multiply, so by the moment-cumulant formula the connected sums are the free cumulants for that pair. The last free product therefore gives exactly the stated sum.
+\end{proof}
+
+Left translation of the colors preserves this construction and defines a trace preserving action of $\Gamma$ on $\mathcal A$. In the crossed product $\mathcal A\rtimes\Gamma$ we write $\lambda_g$ for the implementing unitaries. Thus
+\[
+ \lambda_g R^a_{ij}\lambda_g^*=R^{ga}_{ij},
+ \qquad \tau(B\lambda_g)=\delta_{g,1}\tau(B)
+\]
+for $B\in\mathcal A$. The following result realizes this entire system by random matrices.
+
+\begin{theorem}
+With $M$ fixed and $n/d\to c>0$, we have
+\[
+ \left(U_g(G_i^*G_j\otimes 1)U_g^*,\,U_k\right)_{g,i,j,k}
+ \ \longrightarrow\
+ \left(R^{gH}_{ij},\,\lambda_k\right)_{g,i,j,k}
+\]
+in joint $*$-moments, for $g,k\in\Gamma$ and $1\leq i,j\leq M$.
+\end{theorem}
+
+\begin{proof}
+Write $D_{ij}=G_i^*G_j\otimes 1$. By multiplication and cyclicity it suffices to compute the trace of $D_{i_1j_1}U_{g_1}\ldots D_{i_pj_p}U_{g_p}$. A word consisting only of unitaries is covered by the fixed point count. Pair the unbarred entry of $G_{j_r}$ with the barred entry of $G_{i_{\pi(r)}}$. This requires $j_r=i_{\pi(r)}$ and gives $d^{|\pi|}$ choices of the row indices. If $v_r$ is the row index of $U_{g_r}$, its column index has first coordinate taken from $v_{\pi^{-1}\gamma(r)}$ and second coordinate taken from $v_{\gamma(r)}$. Thus Wick's formula gives
+\[
+ E\,tr(D_{i_1j_1}U_{g_1}\ldots D_{i_pj_p}U_{g_p})
+ =\sum_{\pi\in S_p}
+ \frac{d^{|\pi|-p}}{n^2}\,\#V(\pi^{-1}\gamma,g)
+ \prod_r\delta_{j_r i_{\pi(r)}} .
+\]
+By the counting theorem the limit vanishes unless $g_1\ldots g_p=1$. In that case the surviving terms have weights $c^{p-|\pi|}$ times the indicated deltas, with colors $A_rH$. By the lemma their sum is
+\[
+ \tau(R^H_{i_1j_1}\lambda_{g_1}\ldots R^H_{i_pj_p}\lambda_{g_p}),
+\]
+as one sees by moving the unitaries to the right. This proves the assertion, including adjoints since $D_{ij}^*=D_{ji}$ and $U_g^*=U_{g^{-1}}$.
+\end{proof}
+
+To recover the original matrices we must change the trace, because the 2 sides of the rectangular matrix have different sizes. Write $R=(R^H_{ij})$ and let $P$ be its support projection in $M_M(\mathcal A\rtimes\Gamma)$.
+
+\begin{proposition}\label{corner}
+The joint limit of the $X_g$ is realized by the variables
+\[
+ R^{1/2}(1_M\otimes\lambda_g)R^{1/2}
+\]
+in the corner with unit $P$ and trace $c(Tr_M\otimes\tau)$, with an additional scalar summand of mass $\max(1-t,0)$ on which all the variables vanish.
+\end{proposition}
+
+\begin{proof}
+With $B=(G_1\ldots G_M)$ as in Section \ref{s1} put $L=B\otimes 1_n$. Then $L^*L=(D_{ij})$ and $X_g=L(1_M\otimes U_g)L^*$. Moving the first $L$ around the trace changes the normalization from $1/(dn)$ to $(n/d)/n^2$, with the sum over the $M$ indices left unnormalized. Applying the theorem gives the asserted formula for every word of positive length. The law of $R$ computed above gives
+\[
+ c(Tr_M\otimes\tau)(P)=t\min(1,1/t)=\min(t,1),
+\]
+which accounts for the scalar summand and finishes the proof.
+\end{proof}
+
+There is a useful way to include the limit $M\to\infty$ in the same picture. It also explains directly why the subgroup $H$ remains visible.
+
+\begin{proposition}\label{noedge}
+For $c=0$ and limiting rate $t>0$, take a free family $(r_a)_{a\in\Gamma/H}$, each variable having the law of $t$ times a free Poisson variable of parameter $1/t$. Form the crossed product for left translation of the colors. Then the joint law of the $X_g$ is given by
+\[
+ r_H^{1/2}\lambda_g r_H^{1/2}
+\]
+on the support of $r_H$, with trace $t\tau$ and an extra zero summand of mass $\max(1-t,0)$.
+\end{proposition}
+
+\begin{proof}
+A word of positive length has moment zero unless the group product is trivial. In the latter case its moment is $t\tau(r_{A_1H}\ldots r_{A_pH})$. Since the cumulants of $r_a$ are $t^{j-1}$ in degree $j$, the expansion gives
+\[
+ \sum_{\pi\in NC(p),\ \pi\ \text{monochromatic}} t^{p+1-|\pi|}.
+\]
+For these partitions $p+1-|\pi|=|\pi^{-1}\gamma|$. This is precisely Theorem \ref{joint} at $c=0$, with the same support computation as before.
+\end{proof}
+
+In particular one can pass from the fixed-column model to the limit of infinitely many columns by deleting all edges and using a single variable at each vertex. When the original graph already has no edges the joint law depends only on $t$, even at a fixed number of columns.
+
+We specialize this model to the cat and the flip together. One can describe their entire joint system using just one Haar unitary, one symmetry and the entries of a single Wishart limit. A Haar unitary here means a unitary all of whose nonzero powers have trace zero. We use the crossed product $\mathcal A\rtimes\Gamma$ above, with $R_{ij}=R^H_{ij}$.
+
+\begin{theorem}\label{liberation}
+For $h=1$, $M$ fixed and $N/d\to c>0$ with $d,N\to\infty$, put $D_{ij}=G_i^*G_j\otimes1$. Then
+\[
+ ((D_{ij})_{ij}, U_F,U_C)\longrightarrow ((R_{ij})_{ij},\lambda_F,\lambda_C)
+\]
+in joint $*$-moments. The symmetry $\lambda_F$ exchanges $2$ tensor independent copies of the entry algebra of $R$, the second generated by the $\lambda_FR_{ij}\lambda_F$. We have $\tau(B\lambda_F)=0$ for $B$ in the algebra of the $2$ copies. The Haar unitary $\lambda_C$ is free from the whole algebra generated by $\lambda_F$ and the $R_{ij}$.
+\end{theorem}
+
+\begin{proof}
+First, $\langle C,F\rangle$ is the free product of the infinite cyclic group with the group of order $2$. To see this, set $C'=FCF$ and use the action on the real projective line, with coordinate $x$ the ratio of the first component to the second. The maps are
+\[
+ C(x)=\frac{2x+1}{x+1},\qquad C'(x)=\frac{x+1}{x+2}.
+\]
+Associate to $C,C^{-1},C',(C')^{-1}$ the disjoint open intervals
+\[
+ (1,\infty),\qquad(-1,0),\qquad(0,1),\qquad(-\infty,-1)
+\]
+respectively. Each map sends the 3 intervals other than the one for its inverse into its own interval.
+\[
+\begin{tikzpicture}[scale=1.25]
+\draw[->,thick,gray] (-3.6,0) -- (3.6,0);
+\foreach \x in {-1,0,1} {\draw[thick] (\x,0.12)--(\x,-0.12); \node at (\x,-0.4) {$\x$};}
+\draw[blue,line width=3pt] (-3.4,0)--(-1.08,0); \node[blue] at (-2.2,0.45) {$(C')^{-1}$};
+\draw[magenta,line width=3pt] (-0.92,0)--(-0.08,0); \node[magenta] at (-0.5,0.45) {$C^{-1}$};
+\draw[blue,line width=3pt] (0.08,0)--(0.92,0); \node[blue] at (0.5,0.45) {$C'$};
+\draw[magenta,line width=3pt] (1.08,0)--(3.4,0); \node[magenta] at (2.2,0.45) {$C$};
+\end{tikzpicture}
+\]
+A reduced word therefore sends a suitable interval different from that of its first letter into the latter. This proves freeness of $C,C'$. Any reduced word in $C,F$ with an odd number of flips has determinant $-1$. With an even number of flips it reduces to a word in alternating nonzero powers of $C,C'$ by pairing successive flips. This proves the free product assertion.
+
+Modulo $2$ the cat permutes the 3 nonzero vectors cyclically, while the flip is odd. Thus $diag(1,-1)$ cannot belong to this group, since it is trivial modulo $2$ and has negative determinant. Also $F$ is its only anti-diagonal element. Indeed any other one, multiplied by $F$, would give a nontrivial diagonal sign matrix. The 2 of determinant $-1$ are excluded by the parity argument, and $-I$ is excluded by the free product description since it would be central.
+
+Consequently $H$ is trivial and the graph consists of the pairs $\{g,gF\}$. Let $\mathcal B$ be the tensor product at $\{1,F\}$. The assertions about $\lambda_F$ follow at once, and the translates of $\mathcal B$ at different pairs are free.
+
+Consider an alternating product of nonzero powers of $\lambda_C$ and centered elements of the algebra generated by $\mathcal B,\lambda_F$. By linearity each centered element may be taken to be $a$, $b\lambda_F$ or $\lambda_F$ with $a,b$ centered in $\mathcal B$. Indeed $\lambda_F$ normalizes $\mathcal B$ and the trace vanishes on $\mathcal B\lambda_F$. It suffices by traciality and centering to check cyclically alternating products. Move the group unitaries to the right. If no centered coefficient in $\mathcal B$ remains, the group word is reduced and nontrivial. Otherwise consecutive centered coefficients now belong to different translates of $\mathcal B$, since the intervening group word has a nonzero power of $C$ separated from any further such powers by $F$, and so lies outside $\{1,F\}$. The trace vanishes by freeness when the final group word is trivial, and by the crossed product trace otherwise. This proves the assertion.
+\end{proof}
+
+In particular the unmodified copy $G^*G\otimes1$ for $M=1$ has 2 distinct companions. Conjugation by the flip moves it to the other tensor factor. Conjugation by the cat gives a free copy, and all integer translates of the pair by the cat are free. More generally, by Proposition \ref{corner} the matrices $X_g$ with $g$ a word in $C,F$ are all modeled by the variables $R^{1/2}(1_M\otimes\lambda_g)R^{1/2}$, in the same corner. Thus one model contains both the meander law and the free Bessel law, as well as their mixed moments.
+
+\section{Signed flips and signed meanders}\label{s8}
+
+We use the convention of \cite{042} that $\pi^s_t$ denotes the $*$-law of $\Pi_t(u)$ for $u$ uniform on the $s$-th roots of unity, with Haar measure on the circle at $s=\infty$. This is the roots of unity construction called the modified free Bessel law in \cite{bb+}. Its cumulants on a signed word are $t$ if the sum of the signs is divisible by $s$, and zero otherwise. For $s=\infty$ the sum must be zero.
+
+For $h=1$ the crossing criterion simplifies considerably. The order used below is always the order over the integers.
+
+\begin{theorem}\label{signed}
+Let $\theta\in GL_2(\mathbb Z)$ have order $s\in\{1,2,\ldots,\infty\}$ and assume $diag(1,-1)\notin\langle\theta\rangle$. Suppose $d,N\to\infty$ and $MN/d\to t\in(0,\infty)$. Then $X_\theta\to\pi^s_t$ for every such scaling if $\theta$ is not a signed flip. For a signed flip the convergence to this law holds precisely when $N/d\to0$.
+\end{theorem}
+
+\begin{proof}
+An anti-diagonal unimodular matrix has both off-diagonal entries in $\{1,-1\}$. Up to sign it is $F$ or $J$. A matrix commuting with one of these has the form $\left(\begin{smallmatrix}a&b\\ \pm b&a\end{smallmatrix}\right)$ with $a^2\mp b^2=\pm1$. In either case $ab=0$. Hence a matrix with an anti-diagonal power must itself be anti-diagonal. Apply Theorem \ref{group} along convergent subsequences of $N/d$, which is bounded by $MN/d$.
+\end{proof}
+
+Thus $\theta^2\ne\pm I$ is sufficient in dimension $2$ under the subgroup hypothesis, but it is not necessary. The matrices
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ J\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+ =\begin{pmatrix}-1&2\\-1&1\end{pmatrix}
+\]
+both square to $-I$. Only the first gives corrections. The chosen splitting into 2 legs matters.
+
+Suppose now that $M$ is fixed, $N/d\to c>0$ and $\theta$ is a signed flip of order $s$. For a word $\epsilon_1,\ldots,\epsilon_p\in\{1,-1\}$ let $a_r=\epsilon_1+\ldots+\epsilon_{r-1}$ modulo $s$. Negative letters mean adjoints.
+
+\begin{theorem}\label{meander}
+The moment vanishes unless $a_{p+1}=0$. In the remaining case $p=2l$ and the limiting moment is
+\[
+ \sum_{\alpha,\beta}c^{2l+1-|\alpha|-|\beta|}
+ M^{|(\alpha\beta)^{-1}\gamma|}.
+\]
+Here $\alpha$ ranges over the noncrossing partitions of the odd positions and $\beta$ over those of the even positions. Each block must have constant $a_r$. The cycles act on their respective positions.
+\end{theorem}
+
+\begin{proof}
+The prefix at $r$ is $\theta^{a_r}$. A block is monochromatic exactly when $a_r$ is constant on it. Since the increments are odd, a block lies in one parity class. The prefixes at 2 positions differ by an anti-diagonal power precisely when their parities differ. Thus the 2 partitions can cross each other freely, and neither can cross itself. Theorem \ref{joint} gives the weights.
+\end{proof}
+
+For $F$ the color condition is automatic within each parity. At $c=1$ this gives the meander polynomials of Fukuda and \'Sniady \cite{fsn}. For $J$ and an alternating word the 2 colors are $0,1$ and the same polynomial occurs in every even degree. For instance, in degree $4$ there are $4$ diagrams, with weights $t,t^2,t^2,tc^2$, shown below at $c=1$. The last one gives the extra term.
+\[
+ \begin{tikzpicture}[scale=.84]
+ \foreach \r/\weight in {0/{M},1/{M^2},2/{M^2},3/{M}}{
+ \begin{scope}[xshift=\r*3.2cm]
+ \draw[gray!65] (0,0) circle (.91);
+ \ifodd\r \draw[very thick,magenta] (0,.91)--(0,-.91);\fi
+ \ifnum\r>1 \draw[very thick,blue] (-.91,0)--(.91,0);\fi
+ \foreach \a in {90,270} \fill[magenta] (\a:.91) circle(2.6pt);
+ \foreach \a in {0,180} \fill[blue] (\a:.91) circle(2.6pt);
+ \node at (0,-1.38) {$\weight$};
+ \end{scope}}
+ \end{tikzpicture}
+\]
+In higher dimensions even a matrix of infinite order can behave this way. For example take
+\[
+ g=\begin{pmatrix}0&I_2\\ C&0\end{pmatrix},
+ \qquad g^2=diag(C,C).
+\]
+Here $H$ is trivial, $g^2\ne\pm I$, yet all alternating moments have the same meander formula. Indeed the only 2 prefixes for the alternating word are $1,g$, and they are joined.
+
+We give a few values at $c=1$. The last column is the free Bessel prediction at the same $t=M$. In the table $+$ denotes the variable and $-$ its adjoint.
+\[
+ \begin{array}{|c|c|c|c|}
+ \hline
+ \text{map}&\text{word}&\text{joint limit}&\pi^s_M\\ \hline
+ F& ++++&2M+2M^2&M+2M^2\\ \hline
+ J& (+-)^3&8M+12M^2+5M^3&M+6M^2+5M^3\\ \hline
+ J&+^8&5M+4M^2&M+4M^2\\ \hline
+ T_3&+^6&M+3M^2&M+3M^2\\ \hline
+ T_3&++-+-&M+4M^2+2M^3&M+4M^2+2M^3\\ \hline
+ C& (+-)^3&M+6M^2+5M^3&M+6M^2+5M^3\\ \hline
+ \end{array}
+\]
+The calculation of \texttt{meanders.py} uses one large prime. Only the terms of exponent zero contribute to the limit, and a negative maximal exponent means that the moment tends to zero. The program \texttt{verify.py} works over $\mathbb Q$ by integer elimination, comparing the original equations with the combinatorial test for every permutation on each of $32$ sample words. These give $145642$ comparisons, including examples in dimension $4$. The program \texttt{exactness.py} makes $150070$ further comparisons, with ranks modulo a large prime, and checks that in the admissible cases all the nonzero Smith entries are $1$. This is the exactness statement of Theorem \ref{count}.
+
+\section{The spectral measure of the cat}\label{s9}
+
+There are 2 ways to obtain the free Bessel laws. The construction in \cite{042} changes the matrix and sometimes the dimension $h$ with the order $s$. We now keep $h=1$ and a single permutation $U_C$ throughout. This gives all the orders at once and permits arbitrary subdivisions of the circle.
+
+\begin{proposition}\label{powers}
+For $d,N\to\infty$ with $MN/d\to t\in(0,\infty)$ the family $X_{C^j}$, $j\in\mathbb Z$, converges jointly, with limiting cumulants
+\[
+ \kappa(x_{j_1},\ldots,x_{j_p})=t\,\delta_{j_1+\ldots+j_p,0}.
+\]
+The assertion includes $j=0$ and holds for $M=1$.
+\end{proposition}
+
+\begin{proof}
+The eigenvalues of $C$ are $(3\pm\sqrt5)/2$. Thus $C$ has infinite order, and all its powers have positive diagonal entries since $C$ is positive definite. The subgroup lies in $SL_2(\mathbb Z)$ and has no anti-diagonal element. Apply Theorem \ref{group} on every convergent subsequence of $N/d$.
+\end{proof}
+
+Let $P_N(I)=1_I(U_C)$ for a Borel subset $I$ of the circle. In this section we use $P_N(I)$ for a spectral projection, keeping the argument $I$ to distinguish it from the counting probability. The matrix $X_{P_N(I)}$ is positive, and disjoint unions add exactly for every sample. We can now prove Theorem A from the introduction, with an almost sure statement as well.
+
+\begin{theorem}\label{cat}
+Let $n=N$, $d,N\to\infty$ and $MN/d\to t\in(0,\infty)$. For bounded Riemann integrable functions on the circle the matrices $X_{f(U_C)}$ converge jointly in $*$-moments to variables $x_f$ with
+\[
+ \kappa(x_{f_1},\ldots,x_{f_p})=t\int_{\mathbb T} f_1(z)\ldots f_p(z)\,dz ,
+\]
+where $dz$ is Haar probability measure, and $x_f^*=x_{\bar f}$. In particular disjoint arcs give free positive variables, of free Poisson parameters equal to $t$ times their lengths in normalized measure. For each fixed finite family the convergence also holds almost surely along sequences indexed by $N$.
+\end{theorem}
+
+\begin{proof}
+By Proposition \ref{powers} and multilinearity we have the formula for Laurent polynomials. Write $\mu_N$ for the spectral probability measure of $U_C$. The fixed point count gives $tr(U_C^j)\to\delta_{j,0}$, so $\mu_N$ tends weakly to Haar measure. For each fixed Laurent polynomial $Q$ and each $p$ we have
+\[
+ \|(f-Q)(U_C)\|_p^p
+ =\int|f-Q|^p\,d\mu_N\longrightarrow\int|f-Q|^p\,dz
+\]
+because the discontinuities form a Haar null set. Approximate each $f$ in $L^p$ by Laurent polynomials bounded by $\|f\|_\infty$, using Fej\'er means. Telescope a word of length $p$, applying Lemma \ref{bound} to each difference. The error in the limit is bounded by a constant times the sum of the $L^p$ errors, since $t,c$ stay bounded. The limiting integrals obey the same approximation by H\"older's inequality. Proposition \ref{as} gives the last assertion.
+\end{proof}
+
+In particular take a partition into $s$ consecutive half-open arcs $I_j$ of equal length and put $w=e^{2\pi i/s}$. Then
+\[
+ Y_j=X_{P_N(I_j)},\qquad
+ \sum_{j=0}^{s-1}Y_j=X_1,\qquad
+ \sum_{j=0}^{s-1}w^j Y_j\longrightarrow\pi^s_t .
+\]
+Indeed the $Y_j$ converge to free variables of laws $\pi_{t/s}$, since mixed products of disjoint indicators vanish. Refining the partition gives a compatible family of decompositions, on the same Wishart matrix.
+\[
+ \begin{tikzpicture}[scale=1.15]
+ \foreach \j in {0,...,5}{
+ \pgfmathtruncatemacro{\shade}{20+14*\j}
+ \fill[magenta!\shade] (0,0)--({60*\j-30}:1.15) arc[start angle={60*\j-30},end angle={60*\j+30},radius=1.15]--cycle;
+ \draw[white,thick] (0,0)--({60*\j-30}:1.16);
+ \node at ({60*\j}:1.48) {$I_{\j}$};
+ \fill[magenta!\shade] ($(5.5,0)+({60*\j}:1.15)$) circle(3pt);
+ \node at ($(5.5,0)+({60*\j}:1.52)$) {$Y_{\j}$};}
+ \draw[thick,->] (2,0)--node[above] {$s=6$}(3.5,0);
+ \end{tikzpicture}
+\]
+More generally any compactly supported real jump law is obtained by taking its quantile function of the normalized angle. Such a function is Riemann integrable. For a genuine finite order matrix $\theta$ there is also the original spectral decomposition
+\[
+ P_j=\frac1s\sum_{r=0}^{s-1}w^{-jr}U_{\theta^r},
+ \qquad X_\theta=\sum_{j=0}^{s-1}w^jX_{P_j}.
+\]
+Whenever the cyclic group passes Theorem \ref{group}, the same free Poisson pieces occur in the limit by the finite Fourier formula. The program \texttt{pieces.py} illustrates the distinction between exact and asymptotic multiplicativity of these projections.
+
+The preceding functions of $U_C$ commute before quantization. To obtain noncommuting jumps we can mark the points of the cat orbits. This requires no enlargement of either index set.
+
+\begin{theorem}\label{masks}
+For every fixed integer $l\geq1$ there are diagonal projections $D_1,\ldots,D_l$ on $\mathbb C^N\otimes\mathbb C^N$ such that
+\[
+ V_{ab}=U_C^{a-b}D_b,\qquad 1\leq a,b\leq l ,
+\]
+are matrix units on a projection of normalized trace tending to $1$. In the scaling of Theorem \ref{cat} the variables $X_{V_{ab}}$ converge jointly to $\Pi_t(e_{ab})$ with normalized trace on $M_l(\mathbb C)$. Thus arbitrary finite matrix jumps can be realized using the same cat permutation and diagonal projections.
+\end{theorem}
+
+\begin{proof}
+For every fixed $L$ the fraction of points on cycles of length less than $L$ tends to zero, by summing the fixed point bounds for $C^j$, $1\leq j<L$. For example, take $L=L_N$ maximal up to $\sqrt N$ such that this fraction is at most $1/\sqrt N$. For any fixed cutoff the fraction is $O(1/N)$, so $L_N\to\infty$. Discard these short cycles. Divide each remaining cycle into consecutive strings of length between $L$ and $2L$, absorbing a final remainder into the preceding string.
+
+On each string choose independently a uniform starting offset among $0,\ldots,l-1$. From there take successive complete groups of $l$ points, dropping the ends, and let $D_b$ mark the $b$-th point of each group. The lost fraction tends to zero. Since $U_C^{a-b}$ sends the $b$-th point to the $a$-th, the matrix unit identities hold exactly.
+
+We can make the choices so that $tr_1(D_b)\to1/l$ in normalized $L^2$. Indeed its $j$-th diagonal entry is the fraction of the $N$ points in the fiber with second index $j$ marked $b$. Except for discarded cycles and the first and last $l$ positions of each string, the marking probability is $1/l$. The mean squared bias averaged over $j$ therefore tends to zero. If a string contains $m$ points of a fiber, the variance of its contribution to the count is at most $m^2\leq2Lm$. Independence gives variance at most $2L/N$ for the fraction. Summing the expected squared errors over $b$ proves existence of deterministic choices.
+
+For $a\ne b$, $tr_1(V_{ab})$ is dominated entrywise by $tr_1(U_C^{a-b})$ and thus tends to zero in $L^2$ by Lemma \ref{defect}. Every product of matrix units is zero or a matrix unit. The asymptotic partial trace test of Section \ref{s2} gives the required noncrossing terms. Every crossing Wick term, before summation, is bounded by the term with each $V_{ab}$ replaced by $U_C^{a-b}$, since all entries are $0$ or $1$. By Theorem \ref{count} the latter term vanishes in the limit for $k>0$. This proves the assertion.
+\end{proof}
+
+Here is the marking on a piece of an orbit, with $l=3$. The colors magenta, blue, brown stand for $D_1,D_2,D_3$, the gray points are discarded, and the arrows are given by $U_C$.
+\[
+\begin{tikzpicture}[scale=0.62]
+\foreach \i/\c in {0/gray,1/magenta,2/blue,3/brown,4/magenta,5/blue,6/brown,7/gray,8/gray,9/gray,10/magenta,11/blue,12/brown,13/magenta,14/blue,15/brown,16/gray}{
+\fill[\c] (\i,0) circle (4pt);}
+\foreach \i in {0,...,15}{\draw[->,gray] (\i+0.18,0)--(\i+0.82,0);}
+\draw[thick] (7.5,-0.5)--(7.5,0.5);
+\node at (3.5,-0.9) {\small string};
+\node at (12.5,-0.9) {\small string};
+\end{tikzpicture}
+\]
+The matrix units $V_{ab}=U_C^{a-b}D_b$ move each colored point to the point of color $a$ in its group, and the groups never meet the gray points.
+
+For instance, using the left regular matrices of a finite group in this theorem realizes all its group compound free Poisson variables, with a single Wishart column if desired. The order of multiplication of the jumps is visible in the mixed cumulants. More generally, if a finite tracial tuple is a joint moment limit of uniformly bounded matrix tuples, that is, in the Connes embeddable case, the same statement follows by a diagonal choice of the matrix size tending to infinity. For the first $j$ words choose an approximating tuple, then take $N$ large enough for these words in its matrix unit model, and increase $j$ successively.
+
+
+One can keep the circle and the matrix units simultaneously. Put $U=U_C$ and let $S(z)$ be the cyclic shift on $\mathbb C^l$ which sends $e_l$ to $ze_1$ and $e_i$ to $e_{i+1}$ for $i<l$.
+
+\begin{corollary}\label{circlematrix}
+With the markings of Theorem \ref{masks}, the Choi matrices
+\[
+ \Lambda_f=\sum_{a,b} V_{ab} f_{ab}(U^l)
+\]
+for bounded Riemann integrable matrix functions $f=(f_{ab})$ give joint compound free Poisson limits with jump trace $\int_{\mathbb T}tr_l(f(z))\,dz$. This holds jointly with the original cat, whose jump in this description is $S(z)$.
+\end{corollary}
+
+\begin{proof}
+Conjugation by $U$ takes $D_a$ to $D_{a+1}$, cyclically, up to an error tending to zero in normalized $L^2$. Only the ends of the strings and incomplete groups can contribute. For Laurent polynomials, expand into words in $U,U^*$ and the $D_a$. Up to $L^2$ errors, each word reduces to zero or to $U^j D_a$, using $\sum_a D_a=1+o(1)$ in $L^2$. At $j=0$ the partial trace tends to $1/l$, and otherwise it tends to zero by domination as before. These are exactly the traces of $S(z)^j e_{aa}$ integrated over the circle. Also $S(z)^l=zI$ and $S(z)^{a-b}e_{bb}=e_{ab}$.
+
+The noncrossing terms therefore have the claimed limits. In each expanded term the Choi factors are products of permutations and diagonal markings, bounded entrywise by the same products with the markings deleted. This eliminates the terms of positive genus by Theorem \ref{count}. Finally use Lemma \ref{bound} and Laurent approximation entry by entry, as in Theorem \ref{cat}, observing that $U^l$ too has asymptotically uniform spectrum.
+\end{proof}
+
+The marked orbits also realize the group laws for an arbitrary integral group, including those subgroups for which the direct linear transpositions have corrections.
+
+\begin{corollary}\label{quotient}
+Let $\Gamma\subset GL_j(\mathbb Z)$ and fix $t>0$. Use $M=1$, $N/d\to t$, with the cat acting on $\mathbb Z_N^2$. There are markings of its orbits and associated Choi matrices $\Lambda_g^{(N)}$, $g\in\Gamma$, such that the joint limits of $X_{\Lambda_g^{(N)}}$ have cumulants
+\[
+ t\,\delta_{g_1\ldots g_p,1}.
+\]
+For $t\leq1$ these are the limits of the truncated characters in Theorem \ref{characters}. The construction extends to finitely many disjoint intervals with freely independent increments.
+\end{corollary}
+
+\begin{proof}
+Reduce the entries modulo $m$ and write $\Gamma_m$ for the image group. Use its left regular matrices $L_m(g)$ of size $l_m=\#\Gamma_m$. For fixed $m$ put
+\[
+ \Lambda_{g,m}^{(N)}=\sum_{a,b=1}^{l_m}L_m(g)_{ab}V_{ab}
+\]
+with the markings of Theorem \ref{masks}. These are permutation matrices on the retained points and zero on the others. Their limiting cumulants as $N\to\infty$ are
+\[
+ t\,tr_{l_m}(L_m(g_1)\ldots L_m(g_p))
+ =t\,\delta_{g_1\ldots g_p,1},
+\]
+with the product taken in $\Gamma_m$. For a fixed word this Kronecker symbol is eventually the one computed in $\Gamma$. Enumerate the countably many words with adjoints. Choose $m$ successively large enough to give the correct relations on the first $k$ words and their subwords. For this $m$ choose a threshold in $N$ giving moment errors at most $1/k$ there. Taking increasing thresholds and using the corresponding markings between thresholds proves the assertion.
+
+For disjoint arcs $I$ use $f(z)=1_I(z)L_m(g)$ in Corollary \ref{circlematrix}. Products mixing 2 arcs have trace zero and a product within one arc acquires its normalized length as a factor. The same diagonal choice gives the asserted joint convergence.
+\end{proof}
+
+For example, there are now 2 ways of treating the ordinary flip with one column. The original permutation on the 2 coordinate spaces produces meanders. Representing the group of order $2$ by exchanges of consecutive marked points on cat orbits gives instead the free difference of 2 free Poisson variables of rate $t/2$ each. The 2 permutations remember the same group relation, but only the first one exchanges the 2 coordinate spaces.
+
+\section{Gaussian limits at all speeds}\label{s10}
+
+After centering, the planar terms of order higher than 2 go to zero with $t\to\infty$. But when $n$ is much larger than $d$, other terms can grow. The matrix controlling this growth turns out to be the partial transpose of the Choi matrix. In this section we use
+\[
+ Z_\Lambda=\frac{X_\Lambda-t(1\otimes tr_1(\Lambda))}{\sqrt t},
+ \qquad u=\frac p2-|\sigma|,\qquad
+ (\Lambda^\Gamma)_{af,cb}=\Lambda_{ab,cf}.
+\]
+By Proposition \ref{wick} the centered expansion keeps precisely the permutations without fixed points. The weight of $\sigma$ is now $t^{-u}d^{-2k}\Phi_\sigma$, with $u\geq0$. At fixed $n$, as $d,t\to\infty$, only the noncrossing pairings survive, by $k=u=0$. Thus for any fixed family of maps we have, jointly,
+\[
+ Z_\Lambda\to(S\otimes id)(\Lambda)=(id\otimes\varphi)(G),
+ \qquad G=(S(e_{ij}))_{ij}.
+\]
+Here $S$ is the free Gaussian map on $M_n(\mathbb C)$, preserving adjoints, whose only nonzero free cumulants are $\kappa_2(S(A),S(B))=tr(AB)$. The formula follows by the free Wick rule on the first leg. In this operator-valued semicircular matrix $G$ as in Shlyakhtenko \cite{shl}, the diagonal entries are semicircular, the strictly upper triangular entries are circular, and these variables are free with variance $1/n$. The remaining entries are determined by adjunction. If $\varphi$ permutes the matrix units, this is related to the entry permutation problems studied by Au \cite{aue}, Mingo, Popa and Szpojankowski \cite{mps} and Popa \cite{pop}. Here it is the entries of the free Gaussian matrix that are permuted.
+
+To let $n$ grow too, consider a fixed number of Choi matrices varying with $n$, including their adjoints, of operator norm at most $1$. Put
+\[
+ L=\max\big(\{\sqrt n\}\cup\{\|\Lambda^\Gamma\|\}\big),
+ \qquad y=\frac{L^2}n.
+\]
+We have $1\leq y\leq n$ by the ordinary Hilbert-Schmidt norm bound. Uniformly bounded families can be treated by rescaling.
+
+\begin{lemma}
+For $\sigma$ without fixed points let $e$ count the positions with $\sigma(r)>r$, and let $w$ count those with both $\sigma(r)>r$ and $\sigma^{-1}(r)>r$. Then
+\[
+ n^{|\sigma|+1}|\Phi_\sigma|\leq n^{1+w}L^{p-e-w}
+\]
+and we have $w\leq e$ and $e\geq\max(|\sigma|,|\pi|-1)$.
+\end{lemma}
+
+\begin{proof}
+Consider the sum of products of the entries $(\Lambda_r)_{i_rj_r,i_{\sigma(r)}j_{r+1}}$. Each index occurs at 2 different positions. Read the product from left to right, regarding indices already encountered as inputs and new indices as outputs. The sum is the composition of these linear maps, tensored with identities on the indices carried along, with permutations of tensor factors when needed. Thus it is bounded by the product of their operator norms.
+
+The first and last positions cost at most $n$ each, by the Hilbert-Schmidt norm. An interior position always has $j_r$ as an input and $j_{r+1}$ as an output. With one input or one output its norm is at most $\sqrt n$. Indeed the corresponding Gram matrix is an unnormalized partial trace of $\Lambda_r\Lambda_r^*$ or $\Lambda_r^*\Lambda_r$, up to transpose, hence bounded by $nI$. These positions are the interior local minima and maxima of the cycles of $\sigma$, numbering $w-1$ of each.
+
+With 2 inputs the norm is at most $1$ when the inputs are $i_r,j_r$. Otherwise they are $i_{\sigma(r)},j_r$ and we have the partial transpose, of norm at most $L$. This happens precisely when $\sigma(r)<r<\sigma^{-1}(r)$, at $p-e-w$ positions. Multiplication gives the estimate. Every cycle of $\sigma$ has an ascent, and every cycle of $\pi$ has a position $s$ with $\pi(s)\leq s$. Writing $s=\sigma(r)$ gives $r=p$ or $\sigma(r)>r$, as claimed.
+\end{proof}
+
+For instance, for the $6$-cycle $\sigma=(1\,5\,3\,2\,6\,4)$ the positions $1,2$ are local minima, $5,6$ are local maxima, and $3,4$ are partial transpose positions. Thus $e=w=2$, and the bound is $n^3L^2$. Here the arrows go from $r$ to $\sigma(r)$, above the line for ascents.
+\[
+\begin{tikzpicture}[scale=1.05]
+\draw[gray] (0.5,0)--(6.5,0);
+\foreach \r/\c in {1/magenta,2/magenta,3/brown,4/brown,5/blue,6/blue}{\node[circle,fill=\c,text=white,inner sep=1.6pt] (p\r) at (\r,0) {\small $\r$};}
+\draw[->,thick] (p1) to[bend left=50] (p5);
+\draw[->,thick] (p2) to[bend left=50] (p6);
+\draw[->,thick] (p5) to[bend left=45] (p3);
+\draw[->,thick] (p3) to[bend left=50] (p2);
+\draw[->,thick] (p6) to[bend left=45] (p4);
+\draw[->,thick] (p4) to[bend left=45] (p1);
+\end{tikzpicture}
+\]
+The magenta positions cost $\sqrt n$ each, the first one $n$, the brown ones $L$ each, and the blue ones $\sqrt n$, the last one $n$.
+
+For the Gaussian analogue of the partial trace test we need only products of length $2$. We use the normalized Hilbert-Schmidt norm $\|\cdot\|_2$.
+
+\begin{theorem}
+Assume $d,t\to\infty$ and $y/(dM)\to0$. Then for every fixed word,
+\[
+ E\,tr(Z_{\Lambda_1}\ldots Z_{\Lambda_p})
+ =\sum_{\sigma\in NC_2(p)}\Phi_\sigma(\Lambda_1,\ldots,\Lambda_p)+o(1).
+\]
+If the covariances $tr(AB)$ converge for all pairs in the family, we obtain a centered free Gaussian family with these limiting covariances precisely when
+\[
+ \|tr_1(AB)-tr(AB)1\|_2\to0
+\]
+for all pairs $A,B$, including adjoints.
+\end{theorem}
+
+\begin{proof}
+By $w\leq e$ the bound of the lemma is at most $n^{1+p/2}y^{p/2-e}$, since $L\leq n$. Using first $e\geq|\sigma|$, then $e\geq|\pi|-1$, gives
+\[
+ t^{-u}d^{-2k}|\Phi_\sigma|\leq
+ \begin{cases}
+ d^{-2(k-u)}\left(\frac{y}{dM}\right)^u & (u\leq k),\\
+ \left(\frac{y}{dM}\right)^{2k-u} M^{-2(u-k)} & (k\leq u<2k).
+ \end{cases}
+\]
+Only $k=u=0$ can survive here. For $u>2k$ Lemma \ref{bound} gives $t^{2k-u}M^{-2k}$. Suppose $u=2k>0$. Some cycle of $\sigma$ has at least $3$ points. Rotate the numbering so that one of these points lies strictly between its 2 neighbors in the cycle. This gives $2w<p$ while $e\geq|\pi|-1=p/2$. Thus $w<e$ and the estimate gains a factor $L/n$ over $M^{-2k}$, giving
+\[
+ M^{-2k}\frac Ln=M^{1-2k}\sqrt{\frac{y}{dMt}}\to0.
+\]
+This proves the formula.
+
+An interval pair with letters $A,B$ inserts $tr_1(AB)$ in the remaining second leg. Under the partial trace condition we may replace this by $tr(AB)1$ at cost $o(1)$, since multiplication by contractions and the conditional expectation contract the normalized $2$-norm. Erasing pairs from inside out gives the free Wick formula. Conversely the fourth moment of $A,A^*,A,A^*$ in the pairing formula exceeds its scalar Wick expression by
+\[
+ \|tr_1(AA^*)-tr(AA^*)1\|_2^2+\|tr_1(A^*A)-tr(A^*A)1\|_2^2.
+\]
+Thus both terms tend to zero. For $A,B,B^*,A^*$ the nested pairing now gives its scalar value up to $o(1)$, leaving $\|tr_1(AB)-tr(AB)1\|_2^2\to0$ for the other pairing.
+\end{proof}
+
+We apply this to $Z_g=Z_{U_g}$ for a fixed finite set $\mathcal L$ of generators and their inverses. Write
+\[
+ g=\begin{pmatrix}P_g&Q_g\\ R_g&T_g\end{pmatrix},
+ \qquad D=\min\big(\{h\}\cup\{rank\,P_g+rank\,T_g\mid g\in\mathcal L\}\big),
+ \qquad a=1-D/h
+\]
+with ranks over $\mathbb Q$. In this case even the growth condition has a converse.
+
+\begin{theorem}\label{growth}
+Assume $d,N,t\to\infty$, with $M$ allowed to stay fixed. Then $(Z_g)_{g\in\mathcal L}$ converges to the centered free Gaussian family with second cumulants $\delta_{gg',1}$ if and only if
+\[
+ \frac{n^a}{dM}\to0,\qquad H\cap\mathcal L^2\subset\{1\},
+\]
+where $\mathcal L^2=\{gg'\mid g,g'\in\mathcal L\}$. Under the first condition alone the limiting moments count the noncrossing pairings for which $\pi=\gamma\sigma^{-1}$ is admissible.
+\end{theorem}
+
+\begin{proof}
+In $U_g^\Gamma$ every nonzero row has $\#\ker P_g$ entries equal to $1$, and every nonzero column has $\#\ker T_g$, over $\mathbb Z_N$. Indeed a row fixes $a,f$ in $(a,b)=g(c,f)$, while a column fixes $c,b$. Consequently
+\[
+ \|U_g^\Gamma\|^2=\#\ker P_g\,\#\ker T_g,
+\]
+by the row and column bound with equality on the indicator of the nonzero columns. Smith normal form shows that $y$ is between $n^a$ and $C n^a$. Hence the first condition gives the pairing formula. The covariances converge to $\delta_{gg',1}$ by the fixed point count. For $gg'\ne1$, the normalized squared norm $\|tr_1(U_{gg'})\|_2^2$ is the contribution of the pairing $(12)(34)$ for $g,g',g'^{-1},g^{-1}$. Since the only nonsingleton cycle of $\pi$ is $(13)$, this tends to $1$ for $gg'\in H$ and to $0$ otherwise. This proves the claimed partial trace criterion.
+
+For necessity of the growth condition, the 2 inverse pairings in the alternating fourth moment for $g,g^{-1},g,g^{-1}$ already give $2$, and all terms are positive or zero. If $D<h$, choose $g$ attaining $D$, and use $\sigma=\gamma^{-1}$. The 4 equations are
+\[
+ (i_1,j_1)=g(i_4,j_2),\quad (i_1,j_3)=g(i_2,j_2),\quad
+ (i_3,j_3)=g(i_2,j_4),\quad (i_3,j_1)=g(i_4,j_4).
+\]
+We can choose $i_2,j_2$ freely, and the only restrictions on $i_4,j_4$ are $P_g(i_4-i_2)=T_g(j_4-j_2)=0$. Thus $\#V=n^2\#\ker P_g\,\#\ker T_g\geq n^{4-D/h}$. Since $u=k=1$, this extra term is at least $n^a/(dM)$. If $D=h$ the growth condition is automatic.
+\end{proof}
+
+In particular the condition $n=o(dM)$ works for all the generators, and is sharp for the transposition. When $rank\,P_g+rank\,T_g\geq h$ for each generator, there is no restriction on the relative growth of the dimensions. At $h=1$ this covers every matrix except the anti-diagonal ones. In the Gaussian family, representatives of different inverse pairs are free. They are standard semicircular when $g^2=1$ and standard circular otherwise. In particular the cat gives a circular limit even with $M=1$ and $n/d\to\infty$.
+
+For the ordinary transposition $F$, writing $m=M/d$, we have $W^\Gamma/(dm)=1+\sqrt{n/m}\, Z_F$. Thus when $m/n\to\lambda>0$ the limit is a semicircle of mean $1$ and variance $1/\lambda$, recovering the shifted semicircle of Aubrun \cite{aub}, see also \cite{bn1}, directly in simultaneous dimensions.
+
+\section{The opposite boundary regime}\label{s11}
+
+For the transposition, keeping $Mn/d$ fixed while the dimensions grow gives the meanders of Fukuda and \'Sniady \cite{fsn} when $M$ is fixed. We now keep $n/(dM)$ away from zero while $Mn/d$ grows. Here the surviving permutations change, and there is a second compound free Poisson limit.
+
+\begin{proposition}
+Assume $d,N,t\to\infty$ and $b=n/(dM)\to b_0\in(0,\infty)$. Then
+\[
+ \lim E\,tr(Z_{g_1}\ldots Z_{g_p})=\sum_{\sigma} b_0^k
+\]
+where $\sigma$ runs over the permutations without fixed points with $u=k$ and admissible $\pi=\gamma\sigma^{-1}$. If $b\to\infty$ and $\mathcal L$ contains a block anti-diagonal matrix $g$, the moment $E\,tr((Z_g Z_g^*)^2)$ diverges.
+\end{proposition}
+
+\begin{proof}
+With $L=n$, the first bound of the Gaussian estimate gives $d^{-2(k-u)} b^u$ for $u<k$. For $u\geq k$ the term is exactly $b^k t^{k-u} P_N$. This proves the formula. The divergence follows from the fourth moment lower bound with $D=0$.
+\end{proof}
+
+The rule has a simple interpretation for the 2 basic anti-diagonal matrices
+\[
+ F=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The second one has order $4$. Its limiting law at this boundary can be obtained by quantizing a single matrix unit.
+
+\begin{theorem}\label{boundarylaws}
+In the preceding regime the marginal limits of $Z_F,Z_J$ have respectively the $*$-distributions of
+\[
+ \Pi_{1/b_0}\left(\sqrt{b_0}\,diag(1,-1)\right),\qquad
+ \Pi_{2/b_0}\left(\sqrt{b_0}\,e_{12}\right)
+\]
+with normalized trace on $M_2(\mathbb C)$. In particular the first law is the dilation by $\sqrt{b_0}$ of $\pi^2_{1/b_0}$ and the second is $R$-diagonal.
+\end{theorem}
+
+\begin{proof}
+Write $g_r=\left(\begin{smallmatrix}0&Q_r\\ R_r&0\end{smallmatrix}\right)$. Eliminating the $j$-variables leaves
+\[
+ i_r=Q_rR_{r+1}i_{\sigma\gamma(r)}.
+\]
+Thus $\#V\leq n^{|\sigma\gamma|}\leq n^{p+1-|\sigma|}$. For $u=k$ the last exponent is $p+2-|\pi|$, so a term survives exactly when $\tau=\sigma^{-1}\in NC(p)$ and the product of the signs on each cycle of $\sigma\gamma$ is $1$. Indeed a negative product leaves at most $2$ choices for that cycle. For $\tau\in NC(p)$ we have $|\pi|=|\gamma\tau|=1+\#\{\text{even blocks of }\tau\}$ by \cite{bn1}. Hence $u=k$ means that all blocks are even.
+
+For $F$ every sign is positive. For $J$ write $g_r=J^{\epsilon_r}$, with $\epsilon_r=\pm1$, so $Q_r=\epsilon_r$ and $R_r=-\epsilon_r$. On an interval block $[s,l]$ of $\tau$, each $r=s,\ldots,l-1$ is fixed by $\sigma\gamma$. The sign test forces alternating letters on this block, and conversely alternation makes all these signs positive. As the block is even we also have $R_s Q_l=1$. Thus removing this block preserves the remaining cycle tests, since the 2 weights $Q_{s-1}R_s$ and $Q_l R_{l+1}$ combine into $Q_{s-1}R_{l+1}$. For the last block the cyclic closing sign is positive as well. By induction the test is precisely alternation within each block.
+
+Finally $k=u=\sum_{B\in\tau}(\#B/2-1)$. The free cumulants are therefore $b_0^{l-1}$ in length $2l$ for $F$, and the same on alternating words of length $2l$ for $J$, with all other cumulants zero. These are exactly the cumulants of the displayed quantizations.
+\end{proof}
+
+For instance, for $J$ and the word $+-+-+-$, the partition with blocks $\{1,2,5,6\}$ and $\{3,4\}$ alternates within each block, and contributes $b_0$.
+\[
+\begin{tikzpicture}[scale=1]
+\draw[gray] (0,0) circle (1.2);
+\foreach \k/\s in {1/+,2/-,3/+,4/-,5/+,6/-}{
+\fill ({90-60*(\k-1)}:1.2) circle (2.3pt);
+\node at ({90-60*(\k-1)}:1.58) {$\s$};}
+\draw[magenta,very thick] (90:1.2)--(30:1.2)--(-150:1.2)--(150:1.2)--cycle;
+\draw[blue,very thick] (-30:1.2)--(-90:1.2);
+\end{tikzpicture}
+\]
+Removing the interval block $\{3,4\}$ leaves an alternating block of length $4$, so $k=u=1$.
+
+For $F$ one can also see the opposite boundary by interchanging the 2 tensor factors, since the 2 partial transposes are related by full transposition. The limiting odd cumulants vanish in this regime. For $J$ the calculation records the adjoint labels which are lost in a computation of holomorphic moments.
+
+The same argument applies to a single block anti-diagonal $g$ in any dimension. A cycle product different from the identity costs $O(N^{-1})$ in normalized fixed point count. In an even interval block we need $Q_rR_{r+1}=I$ at every interior step. For 2 consecutive equal letters this happens precisely when $g^2=1$, since $QR=1$ implies $RQ=1$. Inverse neighbors always work. Thus the 2 laws just obtained apply according as $g^2=1$ or $g^2\ne1$, even for $g$ of infinite order.
+
+At the opposite boundary it is important to keep the mixed moments as well. Even the trace map and the flip give a useful example. Consider the word $(g_1,\ldots,g_6)=(F,F,1,F,F,1)$. The noncrossing pairing $(12)(36)(45)$ gives $1$, the prediction from freely independent centered limits of variance one. In addition
+\[
+ \sigma=(1\,5\,4\,2)(3\,6),\qquad \pi=(1\,3)(2\,5)(4\,6)
+\]
+has $u=k=1$. The prefixes are $1,F,1,1,F,1$ and the crossing rule holds. This adds $b$ with no possible cancellation. Thus the 2 limiting variables are not free when $b>0$ is finite.
+
+For intermediate ranks the natural parameter is $b_a=n^a/(dM)$, with $a=1-D/h$ as in Section \ref{s10}, which is $b$ for $a=1$. We give the formula since passing to large primes can hide a genuine obstruction to convergence. Recall $\delta$ and the nonzero Smith entries $s_i$ from Section \ref{s4}.
+
+\begin{proposition}\label{arithmetic}
+Suppose $0<D<h$, $d,N,t\to\infty$ and $b_a$ tends to a strictly positive finite limit. In the centered moment of a fixed word, up to $o(1)$, keep the permutations without fixed points with $k=u=0$ or $k\leq u<2k$, subject to
+\[
+ \delta=D(2k-u).
+\]
+Each retained term has weight $b_a^{2k-u}M^{-2(u-k)}\prod_i\gcd(N,s_i)$, with the parameters taken at the actual dimensions.
+\end{proposition}
+
+\begin{proof}
+The ratio $y/(dM)$ in the Gaussian estimate is bounded, since it is comparable with $b_a$. The estimates there eliminate $u<k$, $u>2k$ and $u=2k>0$, including the rotation gain in the last case. Using $e\geq|\pi|-1$ in the contraction bound with $y=O(n^{1-D/h})$ gives
+\[
+ P_N\leq C N^{-D(2k-u)}
+\]
+for the remaining terms. Indeed $n^{1+p/2}y^{p/2-e}$ bounds $\#V$ and $p/2-e\leq2k-u$. Hence $\delta\geq D(2k-u)$. Substituting the Smith formula into $t^{-u}c^{2k}P_N$ gives the weight in the assertion times $N^{D(2k-u)-\delta}$. Strict inequality makes the term tend to zero.
+\end{proof}
+
+For example, take $h=2$, $n=N^2$, $M=1$, $d=N$ and
+\[
+ g=\begin{pmatrix}P&I_2\\ I_2&0\end{pmatrix},
+ \qquad P=diag(2,0).
+\]
+Then $t=N$, $D=1$ and $b_a=1$. For the alternating fourth moment the 2 noncrossing pairings give $2$ and the crossing pairing goes to zero. A $4$-cycle other than $\gamma^{-1}$ has at least 2 ascents, so the estimate with $y$ comparable with $N$ gives $O(1/N)$ for it. For $\gamma^{-1}$ the explicit fourth moment count gives
+\[
+ E\,tr\big((Z_gZ_g^*)^2\big)=2+\gcd(N,2)+o(1).
+\]
+The 2 limits are $3$ on odd moduli and $4$ on even moduli. More generally if $b_a\to\infty$, a generator attaining $D<h$ has divergent fourth alternating moment by the lower bound in Section \ref{s10}.
+
+The estimates also give concentration in the centered problem. For any of the regimes with bounded centered moments of all fixed words the variance is $O(d^{-2})$. Indeed in the proof of Proposition \ref{as} each differentiated factor now costs a constant times $\|B\|/\sqrt t$. The remaining product $A$ of centered factors, taken in cyclic order, contributes $\|A\|_2$ instead of the product of its operator norms, by Hilbert-Schmidt Cauchy-Schwarz. The same net estimate gives $E\|B\|^4=O(t^2)$ for $t\geq1$, and $E\|A\|_2^4\leq E\|A\|_4^4=O(1)$. Applying Cauchy-Schwarz to the expected squared differential proves the estimate. This gives convergence in probability whenever the corresponding expectations converge.
+
+The programs \texttt{gaussian.py} and \texttt{boundary.py} illustrate the calculations of Section \ref{s10} and of this section. The first uses noncrossing pairings at degrees $2,4$. The second checks the ascent estimate and sample boundary predictions on $69534$ centered terms by exact ranks, as well as $24$ fourth moment identities.
+
+\section{Semicircular arcs of the cat}\label{s12}
+
+We now return to the same spectral projections of the cat that gave the Poisson increments in Section \ref{s9}. An approximation by fixed Fourier polynomials in the Gaussian problem requires some care when $N/(dM)$ is unbounded. The following estimate removes this restriction for all arcs, including arcs whose endpoints are eigenvalues.
+
+\begin{lemma}\label{fibonacci}
+Let $C$ be Arnold's cat matrix. For every function $f$ of bounded variation on the circle we have
+\[
+ \big\|\big(f(U_C)\big)^\Gamma\big\|
+ \leq K\big(\|f\|_\infty+Var(f)\big)\sqrt N
+\]
+with an absolute constant $K$, for every modulus $N$. Here the variation is computed around the circle, using the given point values.
+\end{lemma}
+
+\begin{proof}
+Write $F_0=0,F_1=1,F_{r+2}=F_{r+1}+F_r$ for the Fibonacci numbers. For $j\geq1$ we have
+\[
+ C^j=\begin{pmatrix}F_{2j+1}&F_{2j}\\ F_{2j}&F_{2j-1}\end{pmatrix},
+ \qquad
+ \|(U_{C^j})^\Gamma\|^2
+ =\gcd(N,F_{2j+1}F_{2j-1})=:d_j .
+\]
+Indeed the 2 diagonal entries are relatively prime, and the formula follows from the row and column computation above. The same norm occurs at $-j$, since partial transpose commutes with adjoints. We recall that $\gcd(F_r,F_s)=F_{\gcd(r,s)}$, by the Euclidean algorithm using $F_{r+s}=F_{r-1}F_s+F_rF_{s+1}$ and coprimality of consecutive terms.
+
+If $k-j=m\geq2$, each of the 4 pairwise greatest common divisors of the Fibonacci factors at $j,k$ is at most $F_{2m+2}$. The indices in each comparison are different and differ by at most $2m+2$. Hence
+\[
+ \gcd(d_j,d_k)\leq F_{2m+2}^4\leq 2^{8m+8}.
+\]
+On the other hand, 2 divisors of $N$ exceeding $N^{3/4}$ have greatest common divisor greater than $N^{1/2}$. Thus, within each parity class, successive indices with $d_j>N^{3/4}$ are separated by at least a constant times $\log N$ for large $N$.
+
+Let $q$ be the order of $C$ modulo $N$, so $q\leq N^4$. Expand $f$ on the $q$-th roots by the finite Fourier formula, choosing frequencies $-q/2<j\leq q/2$. For $j\ne0$ the coefficients satisfy
+\[
+ |\widehat f_q(j)|\leq\frac{Var(f)}{q|1-e^{2\pi i j/q}|}
+ \leq \frac{Var(f)}{4|j|}
+\]
+by taking cyclic first differences. The terms with $d_{|j|}\leq N^{3/4}$ cost at most $O(N^{3/8}\log(2N))$ times the variation. For the remaining terms the sum of $1/|j|$ is bounded independently of $N$, by the spacing just proved and $\log q\leq4\log N$. Each norm is at most $\sqrt N$. Adding the constant coefficient proves the estimate.
+\end{proof}
+
+We obtain the following simultaneous version of the free central limit theorem for the cat.
+
+\begin{theorem}\label{catgauss}
+Let $n=N$ and $d,N,MN/d\to\infty$ at arbitrary relative speeds. For functions of bounded variation on the circle, the variables $Z_{f(U_C)}$ converge jointly to a centered free Gaussian family $s_f$ with
+\[
+ s_f^*=s_{\bar f},\qquad \kappa_2(s_f,s_g)=\int_{\mathbb T} f g\,dz .
+\]
+In particular the very same disjoint arcs as in Theorem \ref{cat} give free semicircular variables, with variances equal to the normalized lengths.
+\end{theorem}
+
+\begin{proof}
+Lemma \ref{fibonacci} gives $y=O(1)$ in the Gaussian estimate, after rescaling a fixed family to contractions. The partial trace of every fixed nonzero power of $U_C$ tends to zero in $L^2$ by Lemma \ref{defect}. Approximating $fg$ in $L^2$ as in Theorem \ref{cat}, and using the contraction property of $tr_1$, gives
+\[
+ tr_1((fg)(U_C))-\left(\int_{\mathbb T}fg\,dz\right)1\longrightarrow0
+\]
+in normalized $L^2$. The conclusion now follows from the pairing formula.
+\end{proof}
+
+The program \texttt{cat.py} checks the row and column counts behind Lemma \ref{fibonacci}, and constructs a spectral arc projection in 2 ways, by Fourier summation and by orbit decomposition, for moduli $N\leq20$. It also checks the markings of Theorem \ref{masks} on the cat orbits, for moduli up to $521$.
+
+Likewise the matrix units of Theorem \ref{masks} give Gaussian limits at arbitrary speeds. Their partial transposes are dominated entrywise by those of fixed powers of the cat, and their products already satisfy the partial trace test. Thus the same marked orbits give the free Gaussian map on $M_l(\mathbb C)$, with covariance $tr(AB)$.
+
+We can now prove Theorem D from the introduction. We split it into 2 statements, one for the cat and one for the flip. Recall that
+\[
+ Z_g=\frac{X_g-t(1\otimes tr_1(U_g))}{\sqrt t},
+\]
+and that $F$ denotes the flip matrix. The first statement is about the cat.
+
+\begin{theorem}\label{thmd}
+Let $n=N$, $d,N\to\infty$ and $t=MN/d\to\infty$. Then $Z_C$ tends to a standard circular variable with no further condition. For functions $f$ of bounded variation the $Z_{f(U_C)}$, centered in the same way, have a joint free Gaussian limit with covariances $\int_{\mathbb T}fg\,dz$.
+\end{theorem}
+
+\begin{proof}
+For the cat the ranks of both diagonal blocks are $1$, so the growth condition in Theorem \ref{growth} is automatic. Also $C^{\pm2}\neq1$ and $C^{\pm2}\notin H$, so $Z_C$ and $Z_C^*=Z_{C^{-1}}$ have the covariances of a standard circular variable. The assertion on functions of bounded variation is Theorem \ref{catgauss}.
+\end{proof}
+
+For the flip, the answer depends on the relative size of $N$ and $dM$, and there is a second boundary regime, as follows.
+
+\begin{theorem}\label{thmdf}
+Let $n=N$, $d,N\to\infty$ and $t=MN/d\to\infty$. The variable $Z_F$ tends to a standard semicircular variable precisely when $N/(dM)\to0$. If $N/(dM)\to b\in(0,\infty)$, its limiting odd cumulants vanish and its even cumulants are $b^{j-1}$ in degree $2j$.
+\end{theorem}
+
+\begin{proof}
+For the flip both diagonal blocks vanish, so $D=0$, and Theorem \ref{growth} gives the semicircular limit precisely when $N/(dM)\to0$. Theorem \ref{boundarylaws} gives the free cumulants $b^{j-1}$ in degree $2j$ at the opposite boundary, and zero in odd degree.
+\end{proof}
+
+Together, these 2 statements are Theorem D.
+
+Here is a summary for the 3 basic examples, with $h=1$ and both $d,N$ tending to infinity. In the first 2 rows we use $X_g$, in the last 2 we use $Z_g$. Write $b=N/(dM)$, with limit $b_0$, and denote the 2 quantizations of Theorem \ref{boundarylaws} by $Y_F(b_0),Y_J(b_0)$. The entries describe marginal laws.
+\[
+ \begin{array}{|c|c|c|c|}
+ \hline
+ \text{limiting parameters}& C & F & J \\ \hline
+ 0<t<\infty,\ c=0 &\pi^\infty_t&\pi^2_t&\pi^4_t\\ \hline
+ 0<t<\infty,\ c>0 &\pi^\infty_t&\text{meanders}&\text{signed meanders}\\ \hline
+ t=\infty,\ b_0=0 &\text{circular}&\text{semicircular}&\text{circular}\\ \hline
+ t=\infty,\ 0<b_0<\infty &\text{circular}&Y_F(b_0)&Y_J(b_0)\\ \hline
+ \end{array}
+\]
+At $b\to\infty$ the fourth alternating moments of $Z_F,Z_J$ diverge, while $Z_C$ still tends to a circular variable. At $c>0$ the 2 meander entries include the weights of Theorem \ref{meander}. For example the alternating fourth moment is $t+2t^2+tc^2$ for either signed flip and $t+2t^2$ for the cat.
+
+The various limits can be summarized as follows, for integral linear transpositions with $H=\{1\}$, the arrows indicating the regimes.
+\[
+\begin{tikzpicture}[scale=1]
+\node (X) at (0,0) {$X_g$};
+\node (C) at (4.2,0) {$(\Pi_t\otimes id)(U_g)$};
+\node (P) at (8.8,0) {$\Pi_t(\lambda_g)$};
+\node (A) at (8.8,-1.5) {admissible partitions};
+\node (Z) at (0,-3) {$Z_g$};
+\node (S) at (4.2,-3) {free Gaussian};
+\node (B) at (8.8,-3) {$Y_F(b_0),Y_J(b_0)$};
+\draw[->,magenta,thick] (X) -- node[above] {\small $d\to\infty$} (C);
+\draw[->,magenta,thick] (C) -- node[above] {\small $N\to\infty$} (P);
+\draw[->,magenta,thick] (X) -- node[below left] {\small $n/d\to c$} (A);
+\draw[->,magenta,thick] (A) -- node[right] {\small $c=0$} (P);
+\draw[->,magenta,thick] (X) -- node[left] {\small $t\to\infty$} (Z);
+\draw[->,magenta,thick] (Z) -- node[above] {\small $b\to0$} (S);
+\draw[->,blue,thick,bend right=20] (Z) to node[below] {\small $b\to b_0$} (B);
+\end{tikzpicture}
+\]
+The top row is the fixed block size picture of Sections 1-4, the middle arrow is the joint limit of Sections 4-7, and the bottom row is the Gaussian problem of Sections 9-11, with the opposite boundary drawn for the signed flips.
+
+\section{Characters of quantum groups}\label{s13}
+
+We finish with the quantum group interpretation of the common group law. Recall Bichon's free wreath product \cite{bic}. For any discrete group $\Gamma$ we use
+\[
+ H_q^+(\Gamma)=\widehat\Gamma\wr_* S_q^+
+\]
+and its $q$-dimensional corepresentations $a(g)$. Their entries satisfy $a_{ij}(g)^*=a_{ij}(g^{-1})$. The following consequence of Lemeux's intertwiner theorem \cite{lem} gives the mixed, truncated version of the character calculation. For a single variable, the truncated characters of free wreath products were treated by Lemeux and Tarrago \cite{lt}, with free compound Poisson limits, and for the cyclic groups in \cite{bb+}. The point here is the joint law over the whole group.
+
+\begin{theorem}\label{characters}
+For $0\leq r\leq q$ let $\chi_g(r)=\sum_{i=1}^r a_{ii}(g)$. With respect to the Haar state, as $q\to\infty$ and $r/q\to t\in[0,1]$, we have
+\[
+ (\chi_g(r))_{g\in\Gamma}\longrightarrow
+ (\Pi_t(\lambda_g))_{g\in\Gamma}
+\]
+in joint $*$-moments, with zero variables at $t=0$. At $r=q$ the formula holds exactly for $q\geq4$.
+\end{theorem}
+
+\begin{proof}
+Fix a word $g_1,\ldots,g_p$, allowing inverses for adjoints. By Theorem 2.20 of Lemeux \cite{lem} and the independence of the noncrossing partition vectors at $q\geq4$, the fixed vectors of $a(g_1)\otimes\cdots\otimes a(g_p)$ have a basis indexed by
+\[
+ \mathcal D=\{\rho\in NC(p)\mid \prod_{i\in V}g_i=1
+                  \text{ in increasing order for every } V\in\rho\}.
+\]
+The vector at $\rho$ is the sum of the basis tensors constant on its blocks. Its Gram matrix with the other vectors is $G_q(\rho,\sigma)=q^{|\rho\vee\sigma|}$, using the join in all set partitions and writing $|\cdot|$ for the number of blocks. Restricting the indices to $1,\ldots,r$ gives $G_r$.
+
+Haar averaging is the orthogonal projection onto the fixed vectors. Summing its diagonal entries over the restricted indices gives $Tr(G_q^{-1}G_r)$, or zero when $\mathcal D$ is empty. Set $D_q(\rho,\rho)=q^{|\rho|/2}$. Then
+\[
+ D_q^{-1}G_q D_q^{-1}\to I,\qquad
+ D_q^{-1}G_r D_q^{-1}\to diag(t^{|\rho|})_{\rho\in\mathcal D},
+\]
+since $2|\rho\vee\sigma|<|\rho|+|\sigma|$ off the diagonal. Thus the required trace tends to $\sum_{\rho\in\mathcal D}t^{|\rho|}$. These are precisely the moments with cumulants $t\,\delta_{g_1\ldots g_p,1}$. At $r=q$ the trace is already $\#\mathcal D$.
+\end{proof}
+
+For $t>1$ take a sum of $k$ freely independent copies of the family at rate $t/k$, with $k\geq t$. This accounts for every rate, keeping the distinction between the truncated character and the free sum. For the cyclic groups it gives the free Bessel construction, and for $\Gamma=\mathbb Z$ it gives exactly the joint law of all powers in Proposition \ref{powers}.
+
+There is also a process version. Use several disjoint index intervals and assign one to each letter. In the restricted Gram matrix each block of $\rho\vee\sigma$ must now see just one interval, and its contribution is the size of that interval. Off-diagonal entries still vanish after normalization. On the diagonal this gives the product of the limiting proportions, with zero for a block mixing 2 intervals. Thus disjoint intervals give free families. For the identity letter alone, their laws coincide with those obtained by cutting the spectrum of the cat into arcs of the corresponding lengths.
+
+The free wreath product accounts for the noncrossing part of Theorem \ref{joint}. For the crossing terms, recall the graph $\mathcal G$ on $\Gamma/H$ from Section \ref{s7}, whose edges are the pairs of joined colors. At $n=d$ the whole finite-column law, crossings included, comes from characters of a compact quantum group built on this graph.
+
+We use 2 constructions. If a discrete group $\Gamma$ acts on a compact quantum group $G$ by quantum group automorphisms, the crossed product $C(G)\rtimes\Gamma$, with $\Delta(\lambda_g)=\lambda_g\otimes\lambda_g$, is a compact quantum group, with Haar state $h(a\lambda_g)=\delta_{g,1}h(a)$, see S. Wang \cite{wa2}. Given compact quantum groups at the vertices of a graph, their graph product is obtained from the free product \cite{wa1} by asking the algebras at adjacent vertices to commute, see Caspers and Fima \cite{cfi}. Its Haar state is the graph product of the Haar states. Thus the vertex algebras are free at non-adjacent vertices and tensor independent at adjacent ones, as in Section \ref{s7}. When $\Gamma/H$ is infinite, each computation below takes place in a finite subgraph.
+
+\begin{definition}
+For $q\geq2$ and $M\geq1$, let $G_{qM}(\Gamma)$ be the crossed product by $\Gamma$ of the graph product over $\mathcal G$ of copies of $(O_q^+)^{*M}$, the free product of $M$ copies of $O_q^+$, with $\Gamma$ permuting the vertices by left translation. With $v_1,\ldots,v_M$ the fundamental corepresentations of the copy at the vertex $H$, we set
+\[
+ w(g)=\bigoplus_{i=1}^Mv_i\otimes\lambda_g\otimes v_i,\qquad g\in\Gamma .
+\]
+These corepresentations have dimension $Mq^2$ and characters $x_g=\sum_i\chi_i\lambda_g\chi_i$, with $\chi_i$ the character of $v_i$.
+\end{definition}
+
+Since $\overline{v_i}\simeq v_i$, the conjugate of $w(g)$ is equivalent to $w(g^{-1})$, and $x_g^*=x_{g^{-1}}$. This matches $X_g^*=X_{g^{-1}}$.
+
+\begin{theorem}\label{square}
+Let $M\geq1$ be fixed, $d,N\to\infty$ and $n/d\to1$. Then the matrices $X_g$ converge jointly in $*$-moments to the characters $x_g$ of $G_{qM}(\Gamma)$, for any $q\geq2$, with respect to the Haar state. In particular
+\[
+ \lim E\,tr(X_{g_1}\ldots X_{g_p})=\dim Fix(w(g_1)\otimes\ldots\otimes w(g_p))
+\]
+for every word, and this number is the number of admissible permutations, counted with weights $M^{|\pi^{-1}\gamma|}$.
+\end{theorem}
+
+\begin{proof}
+Since adjoints are inverses on both sides, it is enough to consider words. The characters of $O_q^+$ are standard semicircular for $q\geq2$ \cite{ba1}, and the characters of the $M$ copies in the free product are free \cite{wa1}. Write $y=(\chi_1,\ldots,\chi_M)$ as a row and $R=y^*y$, so $R_{ij}=\chi_i\chi_j$. In the formula for free cumulants with products as entries \cite{nsp}, the only connecting noncrossing pairing joins the second factor of each entry to the first factor of the next one. Thus
+\[
+ \kappa(R_{i_1j_1},\ldots,R_{i_pj_p})=\prod_r\delta_{j_ri_{r+1}},
+\]
+which are the cumulants of the family of Section \ref{s7} at $c=1$. Conjugation by $\lambda_g$ moves the copy at $H$ to the copy at $gH$, and the graph product gives the independence structure of Section \ref{s7}. Thus the variables $\lambda_gR\lambda_g^*$ and $\lambda_g$ have the joint law used in Proposition \ref{corner}. By traciality of the Haar state,
+\[
+ h(x_{g_1}\ldots x_{g_p})=h\Big(\prod_r y\lambda_{g_r}y^*\Big)=(Tr_M\otimes h)\Big(\prod_r R(1_M\otimes\lambda_{g_r})\Big).
+\]
+By Proposition \ref{corner} at $c=1$, where $t=M\geq1$ and no scalar summand occurs, this is the limit of the corresponding moment of the $X_g$. Finally $h(x_{g_1}\ldots x_{g_p})$ is the dimension of the fixed space of $w(g_1)\otimes\ldots\otimes w(g_p)$, and Theorem \ref{joint} gives the count.
+\end{proof}
+
+For the transposition the group is $\mathbb Z_2$, the subgroup $H$ is trivial and the graph has one edge. Thus $G_{q1}(\mathbb Z_2)$ is the crossed product of $O_q^+\times O_q^+$ by the flip of the factors, as in the following picture.
+\[
+\begin{tikzpicture}[scale=1.1]
+\node[draw,magenta,thick,minimum width=1.6cm,minimum height=0.8cm] (A) at (0,0) {$O_q^+$};
+\node[draw,magenta,thick,minimum width=1.6cm,minimum height=0.8cm] (B) at (4,0) {$O_q^+$};
+\draw[magenta,very thick] (A)--node[above] {\small commute} (B);
+\draw[<->,blue,thick] (0,-0.6) to[bend right=25] node[below] {\small $\lambda_F$} (4,-0.6);
+\node at (0,0.75) {\small vertex $1$}; \node at (4,0.75) {\small vertex $F$};
+\end{tikzpicture}
+\]
+ Writing $\chi'=\lambda_F\chi\lambda_F$ we have $x_F^2=\chi\chi'\chi'\chi=\chi^2\chi'^2$, a product of commuting independent free Poisson variables. Its moments are the squares of the Catalan numbers, the meander numbers at $M=1$. For general $M$ the moments of $x_F$ are the meander polynomials of \cite{fsn}. For the cat the graph has no edges, and we obtain $\pi^\infty_M$, as in Theorem \ref{characters}. Here are the first moments of $x_F$.
+\[
+\begin{array}{|c|c|c|}
+\hline
+k&h(x_F^{2k})&M=1\\ \hline
+1&M&1\\ \hline
+2&2M+2M^2&4\\ \hline
+3&8M+12M^2+5M^3&25\\ \hline
+4&42M+84M^2+56M^3+14M^4&196\\ \hline
+\end{array}
+\]
+The values at $M=1$ are the squares of the Catalan numbers, and the odd moments vanish.
+
+The program \texttt{characters.py} compares the 2 sides of Theorem \ref{square} on $22$ words, including mixed words and examples in dimension $4$. It computes the right side by the Wick formula for mixtures of free and classical semicircular variables, crossings being allowed only between commuting ones \cite{sw}.
+
+At $c\neq1$ the family of Section \ref{s7} is $c\,\Pi_{M/c}(e_{ij})$, and writing it as $y^*y$ requires a matrix $y$ with $1/c$ rows. The resulting moments are traces of products of matrices, rather than moments of characters.
+
+\begin{question}
+Is there a quantum group model for the finite-column law of Theorem \ref{joint} when $n/d\to c$ with $c\neq1$, for instance by truncating the above characters?
+\end{question}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ag} G. An and M. Gao, Multidimensional compound Poisson distributions in free probability, \emph{Sci. China Math.} \textbf{62} (2019), 921-934.
+
+\bibitem{ami} O. Arizmendi and J.A. Mingo, The cyclic group and the transpose of an $R$-cyclic matrix, \emph{J. Operator Theory} \textbf{85} (2021), 135-151.
+
+\bibitem{anv} O. Arizmendi, I. Nechita and C. Vargas, On the asymptotic distribution of block-modified random matrices, \emph{J. Math. Phys.} \textbf{57} (2016), 015216.
+
+\bibitem{azo} O. Arizmendi and J. Zazueta-Obeso, Freeness for the $G$-circulant decomposition of the partial transpose of random matrices, arXiv:2609.09648 (2026).
+
+\bibitem{aav} V.I. Arnold and A. Avez, Ergodic problems of classical mechanics, Benjamin (1968).
+
+\bibitem{aue} B. Au, Semicircular families of general covariance from Wigner matrices with permuted entries, \emph{Probab. Theory Related Fields} \textbf{184} (2022), 1167-1196.
+
+\bibitem{aub} G. Aubrun, Partial transposition of random states and non-centered semicircular distributions, \emph{Random Matrices Theory Appl.} \textbf{1} (2012), 1250001.
+
+\bibitem{ba1} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{322} (1996), 241-244.
+
+\bibitem{bmx} T. Banica, Block-modified Wishart matrices: the easy case, \emph{Indiana Univ. Math. J.} \textbf{69} (2020), 1365-1402.
+
+\bibitem{bb+} T. Banica, S.T. Belinschi, M. Capitaine and B. Collins, Free Bessel laws, \emph{Canad. J. Math.} \textbf{63} (2011), 3-37.
+
+\bibitem{bn1} T. Banica and I. Nechita, Asymptotic eigenvalue distributions of block-transposed Wishart matrices, \emph{J. Theoret. Probab.} \textbf{26} (2013), 855-869.
+
+\bibitem{bn2} T. Banica and I. Nechita, Block-modified Wishart matrices and free Poisson laws, \emph{Houston J. Math.} \textbf{41} (2015), 113-134.
+
+\bibitem{bia} P. Biane, Some properties of crossings and partitions, \emph{Discrete Math.} \textbf{175} (1997), 41-53.
+
+\bibitem{bic} J. Bichon, Free wreath product by the quantum permutation group, \emph{Algebr. Represent. Theory} \textbf{7} (2004), 343-362.
+
+\bibitem{cfi} M. Caspers and P. Fima, Graph products of operator algebras, \emph{J. Noncommut. Geom.} \textbf{11} (2017), 367-411.
+
+\bibitem{cho} M.D. Choi, Completely positive linear maps on complex matrices, \emph{Linear Algebra Appl.} \textbf{10} (1975), 285-290.
+
+\bibitem{042} Claude 5.5 and Teo 2.0, The free Bessel problem for complex Wishart matrices, zenodo:24873634 (2026).
+
+\bibitem{eps} K. Ebrahimi-Fard, F. Patras and R. Speicher, $\epsilon$-noncrossing partitions and cumulants in free probability, \emph{Int. Math. Res. Not.} \textbf{23} (2018), 7156-7170.
+
+\bibitem{fsn} M. Fukuda and P. \'Sniady, Partial transpose of random quantum states: exact formulas and meanders, \emph{J. Math. Phys.} \textbf{54} (2013), 042202.
+
+\bibitem{lem} F. Lemeux, The fusion rules of some free wreath product quantum groups and applications, \emph{J. Funct. Anal.} \textbf{267} (2014), 2507-2550.
+
+\bibitem{lt} F. Lemeux and P. Tarrago, Free wreath product quantum groups: the monoidal category, approximation properties and free probability, \emph{J. Funct. Anal.} \textbf{270} (2016), 3828-3883.
+
+\bibitem{mpa} V.A. Marchenko and L.A. Pastur, Distribution of eigenvalues for some sets of random matrices, \emph{Mat. Sb.} \textbf{72} (1967), 507-536.
+
+\bibitem{mp1} J.A. Mingo and M. Popa, Freeness and the partial transposes of Wishart random matrices, \emph{Canad. J. Math.} \textbf{71} (2019), 659-681.
+
+\bibitem{mp2} J.A. Mingo and M. Popa, The partial transpose and asymptotic free independence for Wishart random matrices: Part II, \emph{Pacific J. Math.} \textbf{317} (2022), 387-421.
+
+\bibitem{mps} J.A. Mingo, M. Popa and K. Szpojankowski, Asymptotic $*$-distribution of permuted Haar unitary matrices, \emph{Indiana Univ. Math. J.} \textbf{72} (2023), 927-967.
+
+\bibitem{mis} J.A. Mingo and R. Speicher, Second order freeness and fluctuations of random matrices: I. Gaussian and Wishart matrices and cyclic Fock spaces, \emph{J. Funct. Anal.} \textbf{235} (2006), 226-270.
+
+\bibitem{mlo} W. Mlotkowski, $\Lambda$-free probability, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{7} (2004), 27-41.
+
+\bibitem{nss} A. Nica, D. Shlyakhtenko and R. Speicher, Operator-valued distributions. I. Characterizations of freeness, \emph{Int. Math. Res. Not.} \textbf{29} (2002), 1509-1538.
+
+\bibitem{nsp} A. Nica and R. Speicher, Lectures on the combinatorics of free probability, Cambridge Univ. Press (2006).
+
+\bibitem{pop} M. Popa, Asymptotic free independence and entry permutations for Gaussian random matrices, \emph{Proc. Amer. Math. Soc.} \textbf{150} (2022), 3379-3394.
+
+\bibitem{shl} D. Shlyakhtenko, Random Gaussian band matrices and freeness with amalgamation, \emph{Int. Math. Res. Not.} \textbf{20} (1996), 1013-1025.
+
+\bibitem{sw} R. Speicher and J. Wysoczanski, Mixtures of classical and free independence, \emph{Arch. Math. (Basel)} \textbf{107} (2016), 445-453.
+
+\bibitem{vo3} D. Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} \textbf{104} (1991), 201-220.
+
+\bibitem{vdn} D.V. Voiculescu, K.J. Dykema and A. Nica, Free random variables, Amer. Math. Soc. (1992).
+
+\bibitem{wa1} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671-692.
+
+\bibitem{wa2} S. Wang, Tensor products and crossed products of compact quantum groups, \emph{Proc. London Math. Soc.} \textbf{71} (1995), 695-720.
+
+\bibitem{wh} R.F. Werner and A.S. Holevo, Counterexample to an additivity conjecture for output purity of quantum channels, \emph{J. Math. Phys.} \textbf{43} (2002), 4353-4357.
+
+\end{thebibliography}
+\end{document}

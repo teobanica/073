@@ -1,0 +1,5 @@
+transposition, n = 3  joint defect on {P_+, P_-}: 1.23e-32
+transposition, n = 5  joint defect on {P_+, P_-}: 5.55e-17
+order 3 map,   N = 5  joint defect on {P_0,P_1,P_2}: 1.04e-02  1/N = 2.00e-01
+order 3 map,   N = 7  joint defect on {P_0,P_1,P_2}: 5.12e-03  1/N = 1.43e-01
+order 3 map,   N = 11  joint defect on {P_0,P_1,P_2}: 1.99e-03  1/N = 9.09e-02

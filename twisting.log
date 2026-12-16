@@ -1,0 +1,5 @@
+twisted crossing is 2A^delta - A^t: True
+crossing, s = 1                  N=3: max |untwisted - twisted| moment = 0.000e+00, max twisted multiplicativity defect = 0.000e+00
+crossing, s = 1                  N=4: max |untwisted - twisted| moment = 0.000e+00, max twisted multiplicativity defect = 0.000e+00
+crossing, s = 1                  N=5: max |untwisted - twisted| moment = 0.000e+00, max twisted multiplicativity defect = 0.000e+00
+sign convention: juxtaposition = tensor product: True

@@ -1,0 +1,10 @@
+trans       N= 7: max deviation from the free (semi)circular prediction, p = 2, 4: 0.0000
+trans       N=11: max deviation from the free (semi)circular prediction, p = 2, 4: 0.0000
+ord3        N= 7: max deviation from the free (semi)circular prediction, p = 2, 4: 0.0408
+ord3        N=11: max deviation from the free (semi)circular prediction, p = 2, 4: 0.0165
+cat         N= 7: max deviation from the free (semi)circular prediction, p = 2, 4: 0.0408
+cat         N=11: max deviation from the free (semi)circular prediction, p = 2, 4: 0.0165
+trans+ord3  N= 7: max deviation from the free (semi)circular prediction, p = 2, 4: 0.2857
+trans+ord3  N=11: max deviation from the free (semi)circular prediction, p = 2, 4: 0.1818
+ord3+ord4   N= 7: max deviation from the free (semi)circular prediction, p = 2, 4: 0.2857
+ord3+ord4   N=11: max deviation from the free (semi)circular prediction, p = 2, 4: 0.1818

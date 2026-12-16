@@ -1,0 +1,15 @@
+F                            h=1:   21442 comparisons,   693 admissible, mismatches 0, admissible but inexact 0
+J                            h=1:   21442 comparisons,   114 admissible, mismatches 0, admissible but inexact 0
+conjugated J                 h=1:   21442 comparisons,    87 admissible, mismatches 0, admissible but inexact 0
+cat                          h=1:   21442 comparisons,    73 admissible, mismatches 0, admissible but inexact 0
+shear                        h=1:   21442 comparisons,    73 admissible, mismatches 0, admissible but inexact 0
+diag(1,-1)                   h=1:   21442 comparisons,  3532 admissible, mismatches 0, admissible but inexact 0
+F, T3                        h=1:    4020 comparisons,    26 admissible, mismatches 0, admissible but inexact 0
+T3, J                        h=1:    4020 comparisons,    14 admissible, mismatches 0, admissible but inexact 0
+F, J                         h=1:    4020 comparisons,    24 admissible, mismatches 0, admissible but inexact 0
+(0 I; C 0)                   h=2:    2218 comparisons,    12 admissible, mismatches 0, admissible but inexact 0
+(P I; I 0), P=diag(2,0)      h=2:    2218 comparisons,    12 admissible, mismatches 0, admissible but inexact 0
+diag(I, flip) in H           h=2:    2218 comparisons,   218 admissible, mismatches 0, admissible but inexact 0
+rank one shear               h=2:    2218 comparisons,    12 admissible, mismatches 0, admissible but inexact 0
+(0 I; C 0) and rank one shear h=2:     486 comparisons,     8 admissible, mismatches 0, admissible but inexact 0
+total: 14 families, 150070 comparisons, 0 mismatches

@@ -1,0 +1,23 @@
+F ++++                   Wishart {1: 2, 2: 2}   characters {1: 2, 2: 2}
+F +^6                    Wishart {1: 8, 2: 12, 3: 5}   characters {1: 8, 2: 12, 3: 5}
+J (+-)^3                 Wishart {1: 8, 2: 12, 3: 5}   characters {1: 8, 2: 12, 3: 5}
+J +^8                    Wishart {1: 5, 2: 4}   characters {1: 5, 2: 4}
+cat (+-)^3               Wishart {1: 1, 2: 6, 3: 5}   characters {1: 1, 2: 6, 3: 5}
+T3 ++--+-                Wishart {1: 1, 2: 4, 3: 2}   characters {1: 1, 2: 4, 3: 2}
+F C F C^-1               Wishart {}   characters {}
+F C F C^-1 F F           Wishart {}   characters {}
+F C F F C^-1 F           Wishart {1: 1, 2: 2, 3: 1}   characters {1: 1, 2: 2, 3: 1}
+diag(1,-1)^4             Wishart {1: 1, 2: 6, 3: 6, 4: 1}   characters {1: 1, 2: 6, 3: 6, 4: 1}
+D F F D D D              Wishart {1: 1, 2: 10, 3: 20, 4: 10, 5: 1}   characters {1: 1, 2: 10, 3: 20, 4: 10, 5: 1}
+D F D F                  Wishart {}   characters {}
+F J F J                  Wishart {1: 1, 2: 1}   characters {1: 1, 2: 1}
+F J J F                  Wishart {}   characters {}
+F J F J J J              Wishart {}   characters {}
+shear F F shear^-1       Wishart {1: 1, 2: 1}   characters {1: 1, 2: 1}
+F shear F F shear^-1 F   Wishart {1: 1, 2: 2, 3: 1}   characters {1: 1, 2: 2, 3: 1}
+shear F shear^-1 F       Wishart {}   characters {}
+T3 F T3 F                Wishart {1: 1}   characters {1: 1}
+J T3^-1 J^-1 T3          Wishart {}   characters {}
+(0 I;C 0) +-+-           Wishart {1: 2, 2: 2}   characters {1: 2, 2: 2}
+(0 I;C 0) ++--           Wishart {1: 1, 2: 1}   characters {1: 1, 2: 1}
+22 words, 0 differences
