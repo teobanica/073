@@ -1,1 +1,12 @@
-
+{
+  "title": "Block-modified Wishart matrices after the cat",
+  "description": "<p>We show that the spectral arcs of Arnold's cat map give a free Poisson random measure in a block-modified Wishart model, even with one column. The same arcs give free semicircular increments at high rate, at arbitrary aspect ratios. For integral linear maps the joint limit is governed by partitions colored by successive products. Blocks can cross precisely when their relative product exchanges the coordinate subspaces. This explains the meanders of the partial transpose and gives signed versions. We also obtain a converse to the compound free Poisson formula at fixed block size and relate the group limits to truncated characters of free wreath products. In the square case the whole law is that of characters of graph products of free orthogonal quantum groups.</p><p>The record contains the paper, with its TeX source, and the Python programs used for the computations in it.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Claude 5.5"},
+    {"name": "GPT 6.3"},
+    {"name": "Banica, Teodor", "affiliation": "CY Cergy Paris Université", "orcid": "0000-0003-4680-0364"}
+  ],
+  "keywords": ["Wishart matrix", "block-modified random matrix", "partial transpose", "Arnold's cat map", "free probability", "free Poisson law", "free Bessel law", "meander", "graph product", "free wreath product", "quantum group"]
+}
